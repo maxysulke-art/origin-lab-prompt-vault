@@ -90,7 +90,7 @@ function ago(t){if(!t)return'';var m=Math.round((Date.now()-t)/6e4);if(m<1)retur
 function allP(){var a=[];D.f.forEach(function(f){f.files.forEach(function(p){a.push([f,p])})});return a}
 function rowP(f,p,sf){return'<button class="row" data-a="op" data-f="'+f.id+'" data-id="'+p.id+'"><span class="rt"><b>'+esc(p.title||'Untitled prompt')+'</b><small>'+(sf?esc(f.name)+': ':'')+esc((p.body||'').slice(0,80).replace(/\s+/g,' '))+'</small></span>'+(p.pin?'<span class="pin">'+ic('star',1)+'</span>':'')+'</button>'}
 function lstP(a,sf,emp){return a.length?'<div class="lst">'+a.map(function(x){return rowP(x[0],x[1],sf)}).join('')+'</div>':'<div class="e">'+emp+'</div>'}
-function hdr(){
+function top(){
  var f=S.fid?fo(S.fid):null,p=S.pid&&f?po(f,S.pid):null;
  if(p)return'<div class="top"><button class="ib" data-a="back" aria-label="Back to '+esc(f.name)+'">'+ic('back')+'</button><div><h1>Edit prompt</h1><small>'+esc(f.name)+'</small></div></div>';
  if(f)return'<div class="top"><button class="ib" data-a="home" aria-label="Back to vault">'+ic('back')+'</button><div><h1 class="vt">'+esc(f.name)+'</h1><small>'+cnt(f.files.length)+'</small></div></div>';
@@ -121,7 +121,7 @@ function render(){
  var ac=AC[D.ac]?D.ac:'brass';D.ac=ac;document.body.style.setProperty('--ac',AC[ac][1]);
  if(D.oled)document.body.setAttribute('data-oled','');else document.body.removeAttribute('data-oled');
  if(S.fid&&!fo(S.fid)){S.fid=null;S.pid=null}
- var h=hdr();
+ var h=top();
  if(S.tab==='s')h+=search();else if(S.tab==='t')h+=theme();else if(S.tab==='d')h+=data();
  else if(S.pid)h+=editor();else if(S.fid)h+=version();else h+=vault();
  $('#app').innerHTML=h;$('#nv').innerHTML=nav()}
