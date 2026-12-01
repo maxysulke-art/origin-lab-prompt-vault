@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Origin Lab Prompt Vault</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#7c5cf0">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[data-theme=glass]{--b1:#b79cff;--b2:#5ee0c8;--b3:#ff9ccf;--bg:linear-gradient(135deg,#e4dbff,#cdf3ec);--card:rgba(255,255,255,.5);--bd:1px solid rgba(255,255,255,.85);--sh:0 8px 24px rgba(90,70,160,.18);--acc:linear-gradient(135deg,#7c5cf0,#3cc4b0);--accfg:#fff;--fg:#1d1a33;--mut:#5d5a78;--r:22px;--bl:blur(14px);--fw:600}
+[data-theme=neu]{--b1:#ffffff99;--b2:#ffffff00;--b3:#ffffff66;--bg:#e6e9ef;--card:#e6e9ef;--bd:none;--sh:6px 6px 12px #c3c8d2,-6px -6px 12px #fff;--acc:#f0b72f;--accfg:#3a2c00;--fg:#2d3240;--mut:#7b8190;--r:22px;--bl:none;--fw:600}
+[data-theme=clay]{--b1:#bff0dc;--b2:#ffe2a8;--b3:#ffc9c9;--bg:#f3f0e8;--card:#fff;--bd:2px solid #fff;--sh:0 6px 0 #d6d2c6;--acc:#8fe3c3;--accfg:#10372a;--fg:#23302b;--mut:#6a766f;--r:24px;--bl:none;--fw:700}
+[data-theme=frost]{--b1:#c7d3b5;--b2:#f3e6c9;--b3:#b9c8c4;--bg:linear-gradient(160deg,#efeadf,#d3dac8);--card:rgba(255,255,255,.55);--bd:1px solid rgba(255,255,255,.75);--sh:0 10px 30px rgba(80,90,60,.15);--acc:#6f7f62;--accfg:#fff;--fg:#3a3d33;--mut:#777d6b;--r:20px;--bl:blur(12px);--fw:500}
+[data-theme=brutal]{--b1:#ffffff00;--b2:#ff4d8d55;--b3:#ffffff00;--bg:#ffd23f;--card:#fff;--bd:3px solid #000;--sh:5px 5px 0 #000;--acc:#ff4d8d;--accfg:#000;--fg:#000;--mut:#333;--r:8px;--bl:none;--fw:800}
+body{margin:0;min-height:100vh;background:var(--bg);background-attachment:fixed;color:var(--fg);font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(45vmax 45vmax at 5% 0%,var(--b1),transparent 65%),radial-gradient(40vmax 40vmax at 100% 35%,var(--b2),transparent 65%),radial-gradient(45vmax 45vmax at 25% 100%,var(--b3),transparent 65%)}
+.ch{width:44px;height:44px;border-radius:14px;background:var(--acc);color:var(--accfg);display:grid;place-items:center;flex:none;box-shadow:var(--sh)}
+.t{display:flex;align-items:center;gap:12px}
+h1{letter-spacing:-.01em}
+.w{max-width:720px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:1.3rem;margin:0;font-weight:var(--fw)}
+small,.m{color:var(--mut);font-size:.85rem}
+.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.c,.b,.i{background:var(--card);border:var(--bd);box-shadow:var(--sh);border-radius:var(--r);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);color:var(--fg)}
+.b{font:inherit;font-weight:var(--fw);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
+.b.p{background:var(--acc);color:var(--accfg)}
+.b:active{transform:translateY(1px)}
+.i{display:block;width:100%;font:inherit;padding:12px 14px;margin:0 0 12px}
+textarea.i{min-height:52vh;resize:vertical;line-height:1.5}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.f{font:inherit;text-align:left;cursor:pointer;padding:16px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.f b{font-size:1.1rem;font-weight:var(--fw)}
+.l{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.l .f{min-height:0;gap:4px}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.s{width:18px;height:18px;border-radius:50%;border:2px solid var(--fg);display:inline-block;vertical-align:middle;margin-right:8px}
+.e{padding:28px 12px;text-align:center;color:var(--mut)}
+#t{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.2s;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.9rem}
+[data-theme=glass] #t,[data-theme=frost] #t{color:#fff}
+#t.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-theme="glass">
+<div class="w" id="app"></div>
+<input type="file" id="up" accept=".txt,.md,text/plain,text/markdown" multiple hidden>
+<div id="t" role="status"></div>
+<script>
+var K='olpv1',S={fid:null,pid:null,q:'',set:0,nf:0,cd:''},D=null;
+try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!D||!D.f){D={theme:'glass',f:['V2.6','V2.7','V2.8','V2.9','V3','V3.1','V3.2'].map(function(n){return{id:uid(),name:n,files:[]}})}}
+var TH=[['glass','Liquid Glass','#7c5cf0'],['neu','Neumorphism','#f0b72f'],['clay','Clay Mint','#8fe3c3'],['frost','Frosted Sage','#6f7f62'],['brutal','Neo-Brutalism','#ff4d8d']];
+function $(s){return document.querySelector(s)}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fo(id){return D.f.filter(function(x){return x.id===id})[0]}
+function po(f,id){return f.files.filter(function(x){return x.id===id})[0]}
+function toast(m){var e=$('#t');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},1800)}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){toast('Could not save. Browser storage is blocked.')}}
+function cnt(n){return n+(n===1?' prompt':' prompts')}
+function hdr(){var n=D.f.reduce(function(a,f){return a+f.files.length},0);return'<div class="h"><div class="t"><span class="ch"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><h1>Origin Lab Prompt Vault</h1><small>'+D.f.length+' versions, '+cnt(n)+'</small></div></div><button class="b" data-a="set" aria-label="Settings">'+(S.set?'Close':'Settings')+'</button></div>'}
+function card(f,p,showF){return'<button class="c f" data-a="op" data-f="'+f.id+'" data-id="'+p.id+'"><b>'+esc(p.title||'Untitled prompt')+'</b><span class="m">'+(showF?esc(f.name)+': ':'')+esc((p.body||'').slice(0,90).replace(/\s+/g,' '))+'</span></button>'}
+function list(){
+ var q=S.q.trim().toLowerCase(),h='';
+ if(q){D.f.forEach(function(f){f.files.forEach(function(p){if((p.title+' '+p.body).toLowerCase().indexOf(q)>-1)h+=card(f,p,1)})});return'<div class="l">'+(h||'<div class="e">No prompt matches that search.</div>')+'</div>'}
+ if(S.fid){var f=fo(S.fid);
+  h='<div class="r"><button class="b" data-a="home">Back</button><button class="b p" data-a="newp">New prompt</button><button class="b" data-a="up">Upload .txt/.md</button></div>';
+  h+='<div class="r"><input id="fn" class="i" style="flex:1;margin:0" value="'+esc(f.name)+'" aria-label="Version name"><button class="b" data-a="delf">'+(S.cd==='f'?'Tap again to delete':'Delete version')+'</button></div>';
+  h+='<div class="l">'+(f.files.map(function(p){return card(f,p)}).join('')||'<div class="e">No prompts here yet. Add one or upload a .txt file.</div>')+'</div>';return h}
+ h='<div class="r"><button class="b p" data-a="newf">New version</button></div>';
+ if(S.nf)h+='<div class="r"><input id="nfn" class="i" style="flex:1;margin:0" placeholder="Version name, for example V3.3"><button class="b p" data-a="nfok">Add</button></div>';
+ return h+'<div class="g">'+D.f.map(function(f,i){return'<button class="c f" data-a="of" data-id="'+f.id+'"><span class="ch" style="filter:hue-rotate('+(i*38)+'deg)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span><b>'+esc(f.name)+'</b><br><span class="m">'+cnt(f.files.length)+'</span></span></button>'}).join('')+'</div>'}
+function editor(){var f=fo(S.fid),p=po(f,S.pid);
+ return'<div class="r" style="margin:0 0 12px"><button class="b" data-a="back">Back to '+esc(f.name)+'</button></div><input id="pt" class="i" value="'+esc(p.title)+'" placeholder="Prompt title" aria-label="Title"><textarea id="pb" class="i" placeholder="Paste or write the prompt here" aria-label="Prompt text">'+esc(p.body)+'</textarea><div class="r"><button class="b p" data-a="copy">Copy prompt</button><button class="b" data-a="dup">Duplicate</button><button class="b" data-a="delp">'+(S.cd==='p'?'Tap again to delete':'Delete')+'</button></div><p class="m">Saved automatically. Last edit '+new Date(p.t).toLocaleString()+'</p>'}
+function settings(){
+ return'<h1 style="margin:8px 0">Theme</h1><div class="l">'+TH.map(function(t){return'<button class="b" style="text-align:left" data-a="theme" data-id="'+t[0]+'"><span class="s" style="background:'+t[2]+'"></span>'+t[1]+(D.theme===t[0]?' (selected)':'')+'</button>'}).join('')+'</div><h1 style="margin:22px 0 8px">Backup</h1><p class="m">Backup puts all your prompts in the box below and copies them. Paste a saved backup into the box and tap Restore to bring them back.</p><textarea id="bx" class="i" style="min-height:140px" aria-label="Backup data"></textarea><div class="r"><button class="b p" data-a="bk">Backup</button><button class="b" data-a="rs">'+(S.cd==='r'?'Tap again to replace everything':'Restore')+'</button></div><p class="m">To install: open this page in Chrome, tap the menu, then Install app.</p>'}
+function render(){
+ document.body.dataset.theme=D.theme;
+ var h=hdr();
+ if(S.set)h+=settings();
+ else if(S.pid)h+=editor();
+ else h+='<input id="q" class="i" type="search" placeholder="Search all versions" value="'+esc(S.q)+'" aria-label="Search"><div id="m">'+list()+'</div>';
+ $('#app').innerHTML=h}
+function copyText(t){
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+ try{navigator.clipboard.writeText(t).then(function(){toast('Copied')},function(){fb();toast('Copied')})}catch(e){fb();toast('Copied')}}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-a]');if(!t)return;
+ var a=t.dataset.a,id=t.dataset.id,f=S.fid?fo(S.fid):null,p=f&&S.pid?po(f,S.pid):null,keep=0;
+ if(a!=='delf'&&a!=='delp'&&a!=='rs')S.cd='';
+ if(a==='home'){S.fid=null;S.pid=null;S.set=0;S.q=''}
+ else if(a==='of'){S.fid=id;S.q=''}
+ else if(a==='op'){S.fid=t.dataset.f;S.pid=id}
+ else if(a==='back'){S.pid=null}
+ else if(a==='set'){S.set=S.set?0:1}
+ else if(a==='theme'){D.theme=id;save()}
+ else if(a==='newf'){S.nf=1}
+ else if(a==='nfok'){var n=$('#nfn').value.trim();if(!n)return toast('Enter a version name');D.f.push({id:uid(),name:n,files:[]});S.nf=0;save()}
+ else if(a==='newp'){var np={id:uid(),title:'Untitled prompt',body:'',t:Date.now()};f.files.unshift(np);S.pid=np.id;save()}
+ else if(a==='up'){$('#up').click();return}
+ else if(a==='dup'){var c={id:uid(),title:p.title+' (copy)',body:p.body,t:Date.now()};f.files.unshift(c);S.pid=c.id;save();toast('Duplicated')}
+ else if(a==='copy'){copyText(p.body);return}
+ else if(a==='delp'){if(S.cd!=='p'){S.cd='p'}else{f.files=f.files.filter(function(x){return x.id!==p.id});S.pid=null;S.cd='';save();toast('Deleted')}}
+ else if(a==='delf'){if(S.cd!=='f'){S.cd='f'}else{D.f=D.f.filter(function(x){return x.id!==f.id});S.fid=null;S.cd='';save();toast('Deleted')}}
+ else if(a==='bk'){var j=JSON.stringify(D);$('#bx').value=j;copyText(j);return}
+ else if(a==='rs'){
+  if(S.cd!=='r'){S.cd='r'}else{try{var d=JSON.parse($('#bx').value);if(!d.f)throw 0;D=d;save();S.cd='';S.set=0;toast('Restored')}catch(x){S.cd='';toast('That backup is not valid');}}}
+ render()});
+document.addEventListener('input',function(e){
+ var i=e.target.id,f=S.fid?fo(S.fid):null;
+ if(i==='q'){S.q=e.target.value;$('#m').innerHTML=list()}
+ else if(i==='pt'||i==='pb'){var p=po(f,S.pid);if(i==='pt')p.title=e.target.value;else p.body=e.target.value;p.t=Date.now();clearTimeout(input.h);input.h=setTimeout(save,300)}
+ else if(i==='fn'){f.name=e.target.value;clearTimeout(input.h);input.h=setTimeout(save,300)}});
+function input(){}
+$('#up').addEventListener('change',function(e){
+ var f=fo(S.fid);if(!f)return;
+ var fs=Array.prototype.slice.call(e.target.files),left=fs.length;
+ fs.forEach(function(x){var r=new FileReader();r.onload=function(){f.files.unshift({id:uid(),title:x.name.replace(/\.(txt|md)$/i,''),body:String(r.result),t:Date.now()});if(--left===0){save();render();toast('Uploaded')}};r.onerror=function(){if(--left===0){save();render()}};r.readAsText(x)});
+ e.target.value=''});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
