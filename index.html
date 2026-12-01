@@ -12,23 +12,41 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
+/* defaults every theme starts from (a theme only overrides what it needs) */
+[data-theme]{--ff:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;--rb:999px;--ls:-.01em}
+/* ---------- Recommended ---------- */
 [data-theme=glass]{--b1:#b79cff;--b2:#5ee0c8;--b3:#ff9ccf;--bg:linear-gradient(135deg,#e4dbff,#cdf3ec);--card:rgba(255,255,255,.5);--bd:1px solid rgba(255,255,255,.85);--sh:0 8px 24px rgba(90,70,160,.18);--acc:linear-gradient(135deg,#7c5cf0,#3cc4b0);--accfg:#fff;--fg:#1d1a33;--mut:#5d5a78;--r:22px;--bl:blur(14px);--fw:600}
+[data-theme=brutal]{--b1:#ffffff00;--b2:#ff4d8d55;--b3:#ffffff00;--bg:#ffd23f;--card:#fff;--bd:3px solid #000;--sh:5px 5px 0 #000;--acc:#ff4d8d;--accfg:#000;--fg:#000;--mut:#333;--r:8px;--bl:none;--fw:800}
 [data-theme=neu]{--b1:#ffffff99;--b2:#ffffff00;--b3:#ffffff66;--bg:#e6e9ef;--card:#e6e9ef;--bd:none;--sh:6px 6px 12px #c3c8d2,-6px -6px 12px #fff;--acc:#f0b72f;--accfg:#3a2c00;--fg:#2d3240;--mut:#7b8190;--r:22px;--bl:none;--fw:600}
+[data-theme=oled]{--b1:#ffffff00;--b2:#ffffff00;--b3:#ffffff00;--bg:#000;--card:#0d0d0f;--bd:1px solid #26262b;--sh:none;--acc:#fff;--accfg:#000;--fg:#f2f2f2;--mut:#8a8a92;--r:16px;--bl:none;--fw:600}
+[data-theme=aurora]{--b1:#22d3ee66;--b2:#a855f799;--b3:#34d39966;--bg:#0b1020;--card:rgba(255,255,255,.08);--bd:1px solid rgba(255,255,255,.18);--sh:0 8px 30px rgba(0,0,0,.35);--acc:linear-gradient(135deg,#22d3ee,#a855f7);--accfg:#06101f;--fg:#f1f5ff;--mut:#a5b0d0;--r:22px;--bl:blur(16px);--fw:600}
+/* ---------- Find more ---------- */
 [data-theme=clay]{--b1:#bff0dc;--b2:#ffe2a8;--b3:#ffc9c9;--bg:#f3f0e8;--card:#fff;--bd:2px solid #fff;--sh:0 6px 0 #d6d2c6;--acc:#8fe3c3;--accfg:#10372a;--fg:#23302b;--mut:#6a766f;--r:24px;--bl:none;--fw:700}
 [data-theme=frost]{--b1:#c7d3b5;--b2:#f3e6c9;--b3:#b9c8c4;--bg:linear-gradient(160deg,#efeadf,#d3dac8);--card:rgba(255,255,255,.55);--bd:1px solid rgba(255,255,255,.75);--sh:0 10px 30px rgba(80,90,60,.15);--acc:#6f7f62;--accfg:#fff;--fg:#3a3d33;--mut:#777d6b;--r:20px;--bl:blur(12px);--fw:500}
-[data-theme=brutal]{--b1:#ffffff00;--b2:#ff4d8d55;--b3:#ffffff00;--bg:#ffd23f;--card:#fff;--bd:3px solid #000;--sh:5px 5px 0 #000;--acc:#ff4d8d;--accfg:#000;--fg:#000;--mut:#333;--r:8px;--bl:none;--fw:800}
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;margin:0;min-height:100vh;background:var(--bg);background-attachment:fixed;color:var(--fg);font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif}
+[data-theme=cyber]{--ff:ui-monospace,"Courier New",monospace;--rb:4px;--b1:#ff2bd655;--b2:#00f0ff44;--b3:#ffe60033;--bg:#0a0612;--card:#120a22;--bd:1px solid #ff2bd6;--sh:0 0 14px #ff2bd677,inset 0 0 8px #00f0ff22;--acc:#00f0ff;--accfg:#05020d;--fg:#f4e9ff;--mut:#b69be0;--r:4px;--bl:none;--fw:700}
+[data-theme=terminal]{--ff:ui-monospace,"Courier New",monospace;--rb:0;--b1:#ffffff00;--b2:#ffffff00;--b3:#ffffff00;--bg:#000;--card:#031003;--bd:1px solid #1fdc3a;--sh:0 0 8px #1fdc3a44;--acc:#1fdc3a;--accfg:#001a05;--fg:#2cff4a;--mut:#1b9e32;--r:0;--bl:none;--fw:600}
+[data-theme=y2k]{--b1:#ffffffaa;--b2:#f6d6ff;--b3:#d6fff6;--bg:linear-gradient(135deg,#d6e4ff,#f6d6ff,#d6fff6);--card:linear-gradient(180deg,#fff,#c9d4e6);--bd:2px solid #fff;--sh:0 4px 0 #8fa0be,0 8px 16px #5d6f9444;--acc:linear-gradient(180deg,#8ec5ff,#3b82f6);--accfg:#fff;--fg:#1b2a4a;--mut:#4a5d86;--r:20px;--bl:none;--fw:700}
+[data-theme=pixel]{--ff:ui-monospace,"Courier New",monospace;--rb:0;--b1:#ffffff00;--b2:#ffffff00;--b3:#ffffff00;--bg:#1a1c2c;--card:#2b2f4f;--bd:4px solid #f4f4f4;--sh:4px 4px 0 #000;--acc:#ffcc00;--accfg:#1a1c2c;--fg:#f4f4f4;--mut:#a7b0e0;--r:0;--bl:none;--fw:800}
+[data-theme=win95]{--ff:Tahoma,"MS Sans Serif",Arial,sans-serif;--rb:0;--b1:#ffffff00;--b2:#ffffff00;--b3:#ffffff00;--bg:#008080;--card:#c0c0c0;--bd:2px outset #e4e4e4;--sh:none;--acc:#000080;--accfg:#fff;--fg:#000;--mut:#404040;--r:0;--bl:none;--fw:400}
+[data-theme=win95] .i{border-style:inset}
+[data-theme=vapor]{--b1:#00e5ff44;--b2:#ff4fa344;--b3:#7a5cff44;--bg:linear-gradient(180deg,#2b0a4a,#ff4fa3 75%,#ffd36b);--card:rgba(30,8,60,.55);--bd:1px solid #ff71ce;--sh:0 0 18px #ff71ce66;--acc:linear-gradient(90deg,#ff71ce,#01cdfe);--accfg:#1a0536;--fg:#fdf2ff;--mut:#e3c6fa;--r:14px;--bl:blur(8px);--fw:700}
+[data-theme=bento]{--b1:#ffffff00;--b2:#ffffff00;--b3:#ffffff00;--bg:#f2f2f0;--card:#fff;--bd:1px solid #e3e3df;--sh:none;--acc:#111;--accfg:#fff;--fg:#111;--mut:#74746e;--r:28px;--bl:none;--fw:700}
+[data-theme=material]{--b1:#eaddff88;--b2:#ffd8e488;--b3:#c4eed088;--bg:#fef7ff;--card:#f3edf7;--bd:none;--sh:0 1px 2px rgba(0,0,0,.18);--acc:#6750a4;--accfg:#fff;--fg:#1d1b20;--mut:#49454f;--r:28px;--bl:none;--fw:500}
+[data-theme=paper]{--ff:Georgia,"Times New Roman",serif;--rb:8px;--b1:#ffffff00;--b2:#ffffff00;--b3:#ffffff00;--bg:#f4ecd8;--card:#fffaf0;--bd:1px solid #d8c9a5;--sh:0 2px 0 #d8c9a5,0 6px 14px #7a5c2e22;--acc:#8a5a2b;--accfg:#fff8e8;--fg:#3b2a17;--mut:#7a6648;--r:6px;--bl:none;--fw:700}
+[data-theme=swiss]{--ff:"Helvetica Neue",Helvetica,Arial,sans-serif;--rb:0;--ls:-.03em;--b1:#ffffff00;--b2:#ffffff00;--b3:#ffffff00;--bg:#fff;--card:#fff;--bd:2px solid #000;--sh:none;--acc:#e10600;--accfg:#fff;--fg:#000;--mut:#555;--r:0;--bl:none;--fw:800}
+[data-theme=kawaii]{--b1:#ffd6ec;--b2:#d6f0ff;--b3:#fff3c4;--bg:#fff0f7;--card:#fff;--bd:3px solid #ffc2e0;--sh:0 6px 0 #ffd9ec;--acc:#ff8cc6;--accfg:#fff;--fg:#6a3a57;--mut:#a56b8c;--r:26px;--bl:none;--fw:700}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;margin:0;min-height:100vh;background:var(--bg);background-attachment:fixed;color:var(--fg);font:16px/1.45 var(--ff)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(45vmax 45vmax at 5% 0%,var(--b1),transparent 65%),radial-gradient(40vmax 40vmax at 100% 35%,var(--b2),transparent 65%),radial-gradient(45vmax 45vmax at 25% 100%,var(--b3),transparent 65%)}
 .ch{width:44px;height:44px;border-radius:14px;background:var(--acc);color:var(--accfg);display:grid;place-items:center;flex:none;box-shadow:var(--sh)}
 .t{display:flex;align-items:center;gap:12px}
-h1{letter-spacing:-.01em}
+h1{letter-spacing:var(--ls)}
 input,textarea{-webkit-user-select:text;user-select:text}
 .w{max-width:720px;margin:0 auto;padding:16px 16px 90px}
 h1{font-size:1.3rem;margin:0;font-weight:var(--fw)}
 small,.m{color:var(--mut);font-size:.85rem}
-.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .c,.b,.i{background:var(--card);border:var(--bd);box-shadow:var(--sh);border-radius:var(--r);backdrop-filter:var(--bl);-webkit-backdrop-filter:var(--bl);color:var(--fg)}
-.b{font:inherit;font-weight:var(--fw);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
+.b{font:inherit;font-weight:var(--fw);border-radius:var(--rb);padding:10px 16px;cursor:pointer;min-height:44px}
 .b.p{background:var(--acc);color:var(--accfg)}
 .b:active{transform:translateY(1px)}
 .i{display:block;width:100%;font:inherit;padding:12px 14px;margin:0 0 12px}
@@ -41,8 +59,15 @@ textarea.i{min-height:52vh;resize:vertical;line-height:1.5}
 .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .s{width:18px;height:18px;border-radius:50%;border:2px solid var(--fg);display:inline-block;vertical-align:middle;margin-right:8px}
 .e{padding:28px 12px;text-align:center;color:var(--mut)}
-#t{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.2s;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.9rem}
-[data-theme=glass] #t,[data-theme=frost] #t{color:#fff}
+/* theme preview tiles: each tile carries its own data-theme, so it shows the real look */
+.pv{font:inherit;font-family:var(--ff);font-weight:var(--fw);text-align:left;cursor:pointer;min-height:88px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:var(--bg);color:var(--fg);border:var(--bd);box-shadow:var(--sh);border-radius:var(--r)}
+.pv.on{outline:3px solid var(--fg);outline-offset:2px}
+.pvt{display:flex;align-items:center;gap:8px}
+.pvd{width:22px;height:22px;border-radius:50%;background:var(--acc);flex:none;box-shadow:var(--sh)}
+.pvn{font-size:.95rem;line-height:1.2}
+.pvs{font-size:.76rem;opacity:.8;font-weight:400}
+.sec{font-size:1.05rem;margin:22px 0 0;font-weight:var(--fw)}
+#t{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.2s;background:var(--acc);color:var(--accfg);border:var(--bd);box-shadow:var(--sh);padding:10px 16px;border-radius:999px;font-size:.9rem}
 #t.on{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -53,19 +78,39 @@ textarea.i{min-height:52vh;resize:vertical;line-height:1.5}
 <input type="file" id="up" accept=".txt,.md,text/plain,text/markdown" multiple hidden>
 <div id="t" role="status"></div>
 <script>
-var K='olpv1',S={fid:null,pid:null,q:'',set:0,nf:0,cd:''},D=null;
+var K='olpv1',S={fid:null,pid:null,q:'',set:0,th:0,more:0,nf:0,cd:''},D=null;
 try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!D||!D.f){D={theme:'glass',f:['V2.6','V2.7','V2.8','V2.9','V3','V3.1','V3.2'].map(function(n){return{id:uid(),name:n,files:[]}})}}
-var TH=[['glass','Liquid Glass','#7c5cf0'],['neu','Neumorphism','#f0b72f'],['clay','Clay Mint','#8fe3c3'],['frost','Frosted Sage','#6f7f62'],['brutal','Neo-Brutalism','#ff4d8d']];
+/* [id, name, color, short note, recommended?] */
+var TH=[
+['glass','Liquid Glass','#7c5cf0','Frosted, glowing',1],
+['brutal','Neo-Brutalism','#ff4d8d','Bold, hard shadows',1],
+['neu','Neumorphism','#f0b72f','Soft and tactile',1],
+['oled','Dark OLED','#ffffff','Pure black, saves battery',1],
+['aurora','Aurora','#22d3ee','Glowing night gradient',1],
+['clay','Clay Mint','#8fe3c3','Chunky and friendly',0],
+['frost','Frosted Sage','#6f7f62','Calm and natural',0],
+['cyber','Cyberpunk Neon','#00f0ff','Neon on dark',0],
+['terminal','Terminal','#1fdc3a','Green hacker screen',0],
+['y2k','Retro Y2K','#3b82f6','Chrome and bubbles',0],
+['pixel','Pixel 8-bit','#ffcc00','Retro game look',0],
+['win95','Windows 95','#000080','Old school desktop',0],
+['vapor','Vaporwave','#ff71ce','Pink purple sunset',0],
+['bento','Bento Grid','#111111','Clean boxes',0],
+['material','Material You','#6750a4','Android style',0],
+['paper','Paper','#8a5a2b','Warm notebook feel',0],
+['swiss','Swiss Editorial','#e10600','Big type, red accent',0],
+['kawaii','Kawaii Pastel','#ff8cc6','Cute and soft',0]];
 function $(s){return document.querySelector(s)}
 function uid(){return Math.random().toString(36).slice(2,9)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fo(id){return D.f.filter(function(x){return x.id===id})[0]}
 function po(f,id){return f.files.filter(function(x){return x.id===id})[0]}
+function thOk(id){return TH.some(function(t){return t[0]===id})}
 function toast(m){var e=$('#t');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},1800)}
 function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){toast('Could not save. Browser storage is blocked.')}}
 function cnt(n){return n+(n===1?' prompt':' prompts')}
-function hdr(){var n=D.f.reduce(function(a,f){return a+f.files.length},0);return'<div class="h"><div class="t"><span class="ch"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><h1>Origin Lab Prompt Vault</h1><small>'+D.f.length+' versions, '+cnt(n)+'</small></div></div><button class="b" data-a="set" aria-label="Settings">'+(S.set?'Close':'Settings')+'</button></div>'}
+function hdr(){var n=D.f.reduce(function(a,f){return a+f.files.length},0);return'<div class="h"><div class="t"><span class="ch"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><h1>Origin Lab Prompt Vault</h1><small>'+D.f.length+' versions, '+cnt(n)+'</small></div></div><div class="t" style="gap:8px"><button class="b" data-a="thm" aria-label="Themes">'+(S.th?'Close':'Theme')+'</button><button class="b" data-a="set" aria-label="Settings">'+(S.set?'Close':'Settings')+'</button></div></div>'}
 function card(f,p,showF){return'<button class="c f" data-a="op" data-f="'+f.id+'" data-id="'+p.id+'"><b>'+esc(p.title||'Untitled prompt')+'</b><span class="m">'+(showF?esc(f.name)+': ':'')+esc((p.body||'').slice(0,90).replace(/\s+/g,' '))+'</span></button>'}
 function list(){
  var q=S.q.trim().toLowerCase(),h='';
@@ -79,12 +124,18 @@ function list(){
  return h+'<div class="g">'+D.f.map(function(f,i){return'<button class="c f" data-a="of" data-id="'+f.id+'"><span class="ch" style="filter:hue-rotate('+(i*38)+'deg)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span><b>'+esc(f.name)+'</b><br><span class="m">'+cnt(f.files.length)+'</span></span></button>'}).join('')+'</div>'}
 function editor(){var f=fo(S.fid),p=po(f,S.pid);
  return'<div class="r" style="margin:0 0 12px"><button class="b" data-a="back">Back to '+esc(f.name)+'</button></div><input id="pt" class="i" value="'+esc(p.title)+'" placeholder="Prompt title" aria-label="Title"><textarea id="pb" class="i" placeholder="Paste or write the prompt here" aria-label="Prompt text">'+esc(p.body)+'</textarea><div class="r"><button class="b p" data-a="copy">Copy prompt</button><button class="b" data-a="dup">Duplicate</button><button class="b" data-a="delp">'+(S.cd==='p'?'Tap again to delete':'Delete')+'</button></div><p class="m">Saved automatically. Last edit '+new Date(p.t).toLocaleString()+'</p>'}
+function tile(t){var on=D.theme===t[0];return'<button class="pv'+(on?' on':'')+'" data-theme="'+t[0]+'" data-a="theme" data-id="'+t[0]+'" aria-label="'+esc(t[1])+(on?' (selected)':'')+'"><span class="pvt"><span class="pvd"></span><span class="pvn">'+esc(t[1])+'</span></span><span class="pvs">'+(on?'Selected':esc(t[3]))+'</span></button>'}
+function themes(){
+ var rec=TH.filter(function(t){return t[4]}),more=TH.filter(function(t){return!t[4]});
+ return'<h1 style="margin:8px 0 4px">Choose your look</h1><p class="m" style="margin:0">Tap a style to switch the whole app. Your prompts stay the same.</p><h2 class="sec">Recommended</h2><div class="g">'+rec.map(tile).join('')+'</div><div class="r" style="margin-top:20px"><button class="b" data-a="more">'+(S.more?'Hide more themes':'Find more themes ('+more.length+')')+'</button></div>'+(S.more?'<div class="g">'+more.map(tile).join('')+'</div>':'')}
 function settings(){
- return'<h1 style="margin:8px 0">Theme</h1><div class="l">'+TH.map(function(t){return'<button class="b" style="text-align:left" data-a="theme" data-id="'+t[0]+'"><span class="s" style="background:'+t[2]+'"></span>'+t[1]+(D.theme===t[0]?' (selected)':'')+'</button>'}).join('')+'</div><h1 style="margin:22px 0 8px">Backup</h1><p class="m">Backup puts all your prompts in the box below and copies them. Paste a saved backup into the box and tap Restore to bring them back.</p><textarea id="bx" class="i" style="min-height:140px" aria-label="Backup data"></textarea><div class="r"><button class="b p" data-a="bk">Backup</button><button class="b" data-a="rs">'+(S.cd==='r'?'Tap again to replace everything':'Restore')+'</button></div><p class="m">To install: open this page in Chrome, tap the menu, then Install app.</p>'}
+ return'<h1 style="margin:8px 0">Backup</h1><p class="m">Backup puts all your prompts in the box below and copies them. Paste a saved backup into the box and tap Restore to bring them back.</p><textarea id="bx" class="i" style="min-height:140px" aria-label="Backup data"></textarea><div class="r"><button class="b p" data-a="bk">Backup</button><button class="b" data-a="rs">'+(S.cd==='r'?'Tap again to replace everything':'Restore')+'</button></div><p class="m">To change the look of the app, tap the Theme button at the top.</p><p class="m">To install: open this page in Chrome, tap the menu, then Install app.</p>'}
 function render(){
+ if(!thOk(D.theme))D.theme='glass';
  document.body.dataset.theme=D.theme;
  var h=hdr();
- if(S.set)h+=settings();
+ if(S.th)h+=themes();
+ else if(S.set)h+=settings();
  else if(S.pid)h+=editor();
  else h+='<input id="q" class="i" type="search" placeholder="Search all versions" value="'+esc(S.q)+'" aria-label="Search"><div id="m">'+list()+'</div>';
  $('#app').innerHTML=h}
@@ -95,11 +146,13 @@ document.addEventListener('click',function(e){
  var t=e.target.closest('[data-a]');if(!t)return;
  var a=t.dataset.a,id=t.dataset.id,f=S.fid?fo(S.fid):null,p=f&&S.pid?po(f,S.pid):null,keep=0;
  if(a!=='delf'&&a!=='delp'&&a!=='rs')S.cd='';
- if(a==='home'){S.fid=null;S.pid=null;S.set=0;S.q=''}
+ if(a==='home'){S.fid=null;S.pid=null;S.set=0;S.th=0;S.q=''}
  else if(a==='of'){S.fid=id;S.q=''}
  else if(a==='op'){S.fid=t.dataset.f;S.pid=id}
  else if(a==='back'){S.pid=null}
- else if(a==='set'){S.set=S.set?0:1}
+ else if(a==='set'){S.set=S.set?0:1;S.th=0}
+ else if(a==='thm'){S.th=S.th?0:1;S.set=0}
+ else if(a==='more'){S.more=S.more?0:1}
  else if(a==='theme'){D.theme=id;save()}
  else if(a==='newf'){S.nf=1}
  else if(a==='nfok'){var n=$('#nfn').value.trim();if(!n)return toast('Enter a version name');D.f.push({id:uid(),name:n,files:[]});S.nf=0;save()}
