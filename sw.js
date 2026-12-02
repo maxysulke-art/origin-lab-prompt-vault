@@ -1,17 +1,42 @@
-/* Origin Lab offline cache — versioned so app updates replace stale assets. */
-var C='origin-lab-v13';
+/* Origin Lab offline cache — v14. Update app assets without deleting unrelated site caches. */
+var C='origin-lab-v14';
 var CORE=['./','index.html','manifest.json'];
 self.addEventListener('install',function(e){
- e.waitUntil(caches.open(C).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}));
+ e.waitUntil(caches.open(C).then(function(cache){
+  return Promise.all(CORE.map(function(url){return cache.add(url).catch(function(){return null})}));
+ }).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener('activate',function(e){
- e.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.filter(function(k){return k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}));
+ e.waitUntil(caches.keys().then(function(keys){
+  return Promise.all(keys.filter(function(key){return /^(olpv-v|origin-lab-v)/.test(key)&&key!==C}).map(function(key){return caches.delete(key)}));
+ }).then(function(){return self.clients.claim()}));
 });
 self.addEventListener('fetch',function(e){
- var r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
- if(r.mode==='navigate'){
-  e.respondWith(fetch(r).then(function(res){if(res&&res.ok){var copy=res.clone();caches.open(C).then(function(c){c.put(r,copy)});}return res;}).catch(function(){return caches.match(r).then(function(hit){return hit||caches.match('index.html')||caches.match('./')||Response.error();});}));
+ var request=e.request;
+ if(request.method!=='GET')return;
+ var url;
+ try{url=new URL(request.url)}catch(err){return}
+ if(url.origin!==location.origin)return;
+ if(request.mode==='navigate'){
+  e.respondWith((async function(){
+   try{
+    var response=await fetch(request);
+    if(response&&response.ok){try{var cache=await caches.open(C);await cache.put(request,response.clone())}catch(cacheErr){}}
+    return response;
+   }catch(networkErr){
+    var cache=await caches.open(C);
+    return await cache.match(request)||await cache.match('index.html')||await cache.match('./')||Response.error();
+   }
+  })());
   return;
  }
- e.respondWith(caches.match(r).then(function(hit){var fresh=fetch(r).then(function(res){if(res&&res.ok){var copy=res.clone();caches.open(C).then(function(c){c.put(r,copy)});}return res;}).catch(function(){return hit;});return hit||fresh;}));
+ e.respondWith((async function(){
+  var cache=await caches.open(C),cached=await cache.match(request);
+  var update=fetch(request).then(function(response){
+   if(response&&response.ok){var copy=response.clone();return cache.put(request,copy).then(function(){return response})}
+   return response;
+  }).catch(function(){return null});
+  if(cached){e.waitUntil(update.then(function(){}));return cached}
+  return await update||Response.error();
+ })());
 });

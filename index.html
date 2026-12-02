@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
 <title>Origin Lab — Prompt Vault, Arcade & Tools</title>
 <meta name="description" content="An offline-first creative workspace for prompts, experiments and quick games.">
 <link rel="manifest" href="manifest.json">
@@ -131,6 +131,10 @@ body[data-light] .tl.a{color:var(--ac)}
 body[data-light] .bt.d{color:#c62828;background:rgba(198,40,40,.07);border-color:rgba(198,40,40,.25)}
 body[data-light] #t{box-shadow:0 10px 30px rgba(60,50,30,.25)}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.skiplink{position:fixed;z-index:1000;top:8px;left:8px;padding:10px 14px;border-radius:10px;background:var(--ac);color:var(--on);font-weight:700;transform:translateY(-160%)}.skiplink:focus{transform:none}
+@media(max-width:420px){.w{padding-left:12px;padding-right:12px}.labfields{grid-template-columns:1fr}.gcontrols{grid-template-columns:repeat(3,50px)}}
+@media(hover:none){button:hover{filter:none}}
+@media(forced-colors:active){:focus-visible{outline:2px solid Highlight}.bt,.ib,.gamecard,.labpanel,.ach{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ===== style themes ===== */
@@ -322,6 +326,10 @@ nav button .sl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space
 
 /* Phase 3 playground and toolbox */
 .labpage{display:grid;gap:12px;margin:8px 0 22px}.labpanel{background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:14px;box-shadow:var(--shb)}.labpanel h3{font-size:1rem;margin:0 0 5px}.labpanel p{margin:0 0 12px}.labpanel textarea.in{min-height:130px;font-family:var(--mono);font-size:.88rem;line-height:1.5}.labpanel .in{margin-bottom:8px}.labfields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.labfields label{font-size:.78rem;color:var(--mut)}.labfields input{margin-top:4px}.gradpreview{height:116px;border:1px solid var(--ln);border-radius:14px;margin:10px 0}.toolout{background:var(--s2)!important;min-height:150px!important}.labtile{cursor:pointer}.labtile:focus-visible,.gamecard:focus-visible,.bt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.skiplink{position:fixed;z-index:1000;top:8px;left:8px;padding:10px 14px;border-radius:10px;background:var(--ac);color:var(--on);font-weight:700;transform:translateY(-160%)}.skiplink:focus{transform:none}
+@media(max-width:420px){.w{padding-left:12px;padding-right:12px}.labfields{grid-template-columns:1fr}.gcontrols{grid-template-columns:repeat(3,50px)}}
+@media(hover:none){button:hover{filter:none}}
+@media(forced-colors:active){:focus-visible{outline:2px solid Highlight}.bt,.ib,.gamecard,.labpanel,.ach{border:1px solid ButtonText}}
 
 
 /* Phase 4: Trophy Room and Easter Eggs */
@@ -336,13 +344,15 @@ nav button .sl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space
 </style>
 </head>
 <body>
+<a class="skiplink" href="#app">Skip to main content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac2)"/><stop offset="1" style="stop-color:var(--ac)"/></linearGradient></defs></svg>
-<div class="w" id="app"></div>
-<nav id="nv"></nav>
+<main class="w" id="app" role="main" aria-label="Origin Lab main content" tabindex="-1"></main>
+<nav id="nv" aria-label="Primary navigation" role="navigation"></nav>
 <div class="eab" id="eab"></div>
 <input type="file" id="rf" accept=".json,application/json" hidden>
 <input type="file" id="up" accept=".txt,.md,text/plain,text/markdown" multiple hidden>
-<div id="t" role="status"></div>
+<input type="file" id="fullRestore" accept=".json,application/json" hidden>
+<div id="t" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
 var K='olpv1',S={tab:'v',fid:null,pid:null,q:'',nf:0,tb:0,ts:0},D=null,U=null,LK='',raw=null,AR={stage:'idle',started:0,score:0,best:0,timer:null},G={game:'menu',snake:null,board:null,mem:null,ttt:null};
 function norm(d){
@@ -509,11 +519,28 @@ function cards(l){return Object.keys(TH).filter(function(n){return!!TH[n][1]===l
  return'<button class="tc'+(n===D.ac?' on':'')+'" data-a="ac" data-id="'+n+'" style="'+cv(t)+'" aria-label="'+t[0]+(n===D.ac?' (selected)':'')+'"><span class="pv" data-n="'+t[11]+'" style="--b:'+t[4]+';--s:'+t[5]+';--l:'+t[7]+';--f:'+t[8]+';--bi:'+(x.bgi||'none')+';--bs:'+(x.bgs||'auto')+'"><i></i><u></u><u></u><s><b></b><b></b><b></b><b></b></s></span><span>'+t[0]+'</span></button>'}).join('')}
 function theme(){
  return'<p class="m" style="margin:0 0 4px">Each style changes colors, shapes and where the navigation icons sit.</p><h2 style="margin-top:14px">Dark themes</h2><div class="thg">'+cards(false)+'</div><h2>Light themes</h2><div class="thg">'+cards(true)+'</div><h2>Home screen</h2><button class="tg'+(D.hp?'':' on')+'" data-a="hp" role="switch" aria-checked="'+(D.hp?'false':'true')+'"><span class="rt"><b>Show Favorites</b><small class="m">Favorite prompts at the top of Home</small></span><i></i></button><button class="tg'+(D.hr?'':' on')+'" data-a="hr" role="switch" aria-checked="'+(D.hr?'false':'true')+'"><span class="rt"><b>Show Recently edited</b><small class="m">Your latest three prompts</small></span><i></i></button><h2>Display</h2><button class="tg'+(D.oled?' on':'')+'" data-a="oled" role="switch" aria-checked="'+(D.oled?'true':'false')+'"><span class="rt"><b>Pure black</b><small class="m">Deeper background on dark themes, saves battery on OLED screens</small></span><i></i></button>'}
+function appStorageKeys(){
+ var out=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(/^(olpv1(?:_|$)|ol_arcade_|originlab_)/).test(k))out.push(k)}}catch(e){}return out.sort();
+}
+function appBackupObject(){var storage={};appStorageKeys().forEach(function(k){try{storage[k]=localStorage.getItem(k)}catch(e){}});if(typeof storage.olpv1!=='string')storage.olpv1=JSON.stringify(D);return{format:'origin-lab-full-backup',version:1,createdAt:new Date().toISOString(),storage:storage};}
+function downloadAppBackup(){try{var obj=appBackupObject(),blob=new Blob([JSON.stringify(obj)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='origin-lab-full-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);toast('Full Origin Lab backup downloaded')}catch(e){toast('Could not create full backup. Storage may be unavailable.')}}
+function restoreAppBackupFile(file){if(!file)return;var r=new FileReader();r.onload=function(){var old={},keys=[],total=0;try{
+ var b=JSON.parse(String(r.result||''));if(!b||b.format!=='origin-lab-full-backup'||b.version!==1||!b.storage||typeof b.storage!=='object'||Array.isArray(b.storage)||typeof b.storage.olpv1!=='string')throw new Error('This is not a supported Origin Lab full backup');
+ var parsed=JSON.parse(b.storage.olpv1);if(!parsed||!(Array.isArray(parsed.f)||Array.isArray(parsed.folders)))throw new Error('Prompt Vault data is missing or invalid');
+ Object.keys(b.storage).forEach(function(k){if(!/^(olpv1(?:_|$)|ol_arcade_|originlab_)/.test(k)||typeof b.storage[k]!=='string')throw new Error('Backup contains an unsupported storage entry');total+=k.length+b.storage[k].length;if(total>4200000)throw new Error('Backup is too large for a safe local restore');keys.push(k)});
+ if(!window.confirm('Restore this full Origin Lab backup? Current app data in these namespaces will be replaced.'))return;
+ var existing=appStorageKeys();existing.forEach(function(k){old[k]=localStorage.getItem(k)});keys.forEach(function(k){old[k]=old.hasOwnProperty(k)?old[k]:null});
+ try{existing.forEach(function(k){if(keys.indexOf(k)<0)localStorage.removeItem(k)});keys.forEach(function(k){localStorage.setItem(k,b.storage[k])});
+  var ring=[];try{ring=JSON.parse(localStorage.getItem('olpv1_safety')||'[]');if(!Array.isArray(ring))ring=[]}catch(e){}if(old.olpv1)ring.unshift({at:Date.now(),data:old.olpv1});try{localStorage.setItem('olpv1_safety',JSON.stringify(ring.slice(0,2)))}catch(e){}
+ }catch(writeErr){Object.keys(old).forEach(function(k){try{if(old[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[k])}catch(e){}});throw writeErr}
+ D=norm(JSON.parse(localStorage.getItem('olpv1')));U=null;flush();toast('Full backup restored successfully');render();
+ }catch(e){toast('Restore failed: '+(e&&e.message||'invalid backup'))}};r.onerror=function(){toast('Could not read backup file')};r.readAsText(file);}
 function data(){
- return'<h2 style="margin-top:6px">Backup</h2><p class="m" style="margin:0 0 6px">Last backup: '+(LB()?ago(LB()):'never')+'</p><p class="m" style="margin:0 0 10px">Back up puts all your prompts in the box and copies them. Paste a saved backup into the box and tap Restore to bring it back.</p><textarea id="bx" class="in" style="min-height:140px" aria-label="Backup data"></textarea><div class="bar"><button class="bt p" data-a="bk">'+ic('copy',0,18)+'Back up</button><button class="bt" data-a="dl">'+ic('dl',0,18)+'Download file</button><button class="bt d" data-a="rs">Restore</button></div><h2>Files</h2><div class="bar"><button class="bt" data-a="rfm" data-m="r">Restore file</button><button class="bt" data-a="rfm" data-m="m">Merge file</button></div><h2>Tools</h2><div class="bar"><button class="bt" data-a="dfs">Find duplicates</button></div>'}
+ return'<h2 style="margin-top:6px">Prompt Vault backup</h2><p class="m" style="margin:0 0 6px">Last prompt backup: '+(LB()?ago(LB()):'never')+'</p><p class="m" style="margin:0 0 10px">This backup contains your Prompt Vault collections and prompts. Paste a saved backup into the box and tap Restore to bring it back.</p><textarea id="bx" class="in" style="min-height:140px" aria-label="Prompt Vault backup data"></textarea><div class="bar"><button class="bt p" data-a="bk">'+ic('copy',0,18)+'Back up prompts</button><button class="bt" data-a="dl">'+ic('dl',0,18)+'Download prompts</button><button class="bt d" data-a="rs">Restore prompts</button></div><h2>Files</h2><div class="bar"><button class="bt" data-a="rfm" data-m="r">Restore prompt file</button><button class="bt" data-a="rfm" data-m="m">Merge prompt file</button></div><h2>Tools</h2><div class="bar"><button class="bt" data-a="dfs">Find duplicates</button></div><h2>Full Origin Lab backup</h2><p class="m">Prompt Vault backup above includes prompts only. A full backup also includes app preferences, presets, recent items, Arcade records, trophies and Playground notes. Keep the downloaded JSON somewhere safe.</p><div class="bar"><button class="bt p" data-a="fullbackup">Download full app backup</button><button class="bt" data-a="fullrestore">Restore full backup</button></div><p class="m">Restoring a full backup replaces current Origin Lab data in these app namespaces. A safety snapshot of the current Prompt Vault is attempted before restore.</p>'}
+
 var NV=[['v','Home','vault',1,'Dashboard'],['a','Arcade','gamepad',0,'Arcade'],['s','Prompts','search',1,'All Prompts'],['c','Collections','folder',0,'Collections'],['f','Favorites','star',0,'Favorites'],['p','Templates','layers',1,'Templates'],['r','Recent','clock',0,'Recently Edited'],['u','Prompt Lab','wand',1,'Prompt Lab'],['g','Settings','sliders',1,'Settings'],['z','Trophies','award',0,'Trophy Room']];
 function nav(){var at=S.pid&&S.rt?S.rt.tab:S.tab,nv=S.pid&&S.rt?S.rt.nv:S.nv;if(at==='s'&&nv)at=nv;if(at==='t'||at==='d')at='g';
- return'<div class="nb"><span class="logo">'+ic('vault',0,20)+'</span><b>Origin Lab</b></div>'+NV.map(function(x){return'<button data-a="go" data-id="'+x[0]+'" class="'+(at===x[0]?'on':'')+(x[3]?'':' dm')+'" aria-label="'+x[4]+'">'+ic(x[2],0,22)+'<span class="sl">'+x[1]+'</span><span class="ll">'+x[4]+'</span></button>'}).join('')}
+ return'<div class="nb"><span class="logo" aria-hidden="true">'+ic('vault',0,20)+'</span><b>Origin Lab</b></div>'+NV.map(function(x){return'<button type="button" data-a="go" data-id="'+x[0]+'" class="'+(at===x[0]?'on':'')+(x[3]?'':' dm')+'" aria-label="'+x[4]+'"'+(at===x[0]?' aria-current="page"':'')+'>'+ic(x[2],0,22)+'<span class="sl">'+x[1]+'</span><span class="ll">'+x[4]+'</span></button>'}).join('')}
 function fire(a,id,f){var b=document.createElement('button');b.dataset.a=a;if(id)b.dataset.id=id;if(f)b.dataset.f=f;document.body.appendChild(b);b.click();b.remove()}
 function rcAdd(f,i){try{var l=JSON.parse(localStorage.getItem('olpv1_rc'))||[];l=l.filter(function(x){return x[1]!==i});l.unshift([f,i]);localStorage.setItem('olpv1_rc',JSON.stringify(l.slice(0,8)))}catch(e){}}
 function rcGet(){try{return JSON.parse(localStorage.getItem('olpv1_rc'))||[]}catch(e){return[]}}
@@ -603,15 +630,14 @@ function g2048Add(){var a=G.board.a,free=[];a.forEach(function(v,i){if(!v)free.p
 function g2048Move(dir){var b=G.board;if(!b||b.over)return;var old=b.a.slice(),a=b.a.slice(),gain=0;
  for(var line=0;line<4;line++){var ids=[];for(var n=0;n<4;n++){var r=dir==='up'?n:dir==='down'?3-n:line,c=dir==='left'?n:dir==='right'?3-n:line;ids.push(r*4+c)}var vals=ids.map(function(i){return a[i]}).filter(Boolean),out=[];for(var j=0;j<vals.length;j++){if(vals[j]===vals[j+1]){out.push(vals[j]*2);gain+=vals[j]*2;j++}else out.push(vals[j])}while(out.length<4)out.push(0);ids.forEach(function(i,j){a[i]=out[j]})}
  if(a.every(function(v,i){return v===old[i]}))return;b.a=a;b.score+=gain;g2048Add();var won=a.some(function(v){return v>=2048});var moves=false;for(var i=0;i<16;i++){if(!a[i]||(i%4<3&&a[i]===a[i+1])||(i<12&&a[i]===a[i+4]))moves=true}if(won){gAward('2048',b.score);try{localStorage.setItem('originlab_2048_win','1')}catch(e){}}if(!moves){b.over=true;gAward('2048',b.score)}render()}
-function g2048Html(){var b=G.board;return'<div class="gstats"><div class="gstat"><b>'+b.score+'</b><small>Score</small></div><div class="gstat"><b>'+gBest('2048')+'</b><small>Best score</small></div></div><div class="board2048" id="board2048">'+b.a.map(function(v){return'<div class="tile2048" data-v="'+v+'">'+(v||'')+'</div>'}).join('')+'</div><div class="gmsg">'+(b.over?'Game over — restart to play again.':'Swipe or press ← ↑ → ↓')+'</div><div class="bar" style="justify-content:center"><button class="bt" data-a="g2048" data-id="left">←</button><button class="bt" data-a="g2048" data-id="up">↑</button><button class="bt" data-a="g2048" data-id="down">↓</button><button class="bt" data-a="g2048" data-id="right">→</button></div>'}
+function g2048Html(){var b=G.board;return'<div class="gstats"><div class="gstat"><b>'+b.score+'</b><small>Score</small></div><div class="gstat"><b>'+gBest('2048')+'</b><small>Best score</small></div></div><div class="board2048" id="board2048" role="grid" aria-label="2048 game board">'+b.a.map(function(v,i){return'<div class="tile2048" role="gridcell" aria-label="Cell '+(i+1)+(v?', tile '+v:' empty')+'" data-v="'+v+'">'+(v||'')+'</div>'}).join('')+'</div><div class="gmsg" role="status" aria-live="polite">'+(b.over?'Game over — restart to play again.':'Swipe or press arrow keys to move tiles.')+'</div><div class="bar" style="justify-content:center"><button class="bt" data-a="g2048" data-id="left" aria-label="Move left">←</button><button class="bt" data-a="g2048" data-id="up" aria-label="Move up">↑</button><button class="bt" data-a="g2048" data-id="down" aria-label="Move down">↓</button><button class="bt" data-a="g2048" data-id="right" aria-label="Move right">→</button></div>'}
 function snakeDir(d){var s=G.snake;if(!s||s.over)return;var v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[d];if(v&&!(v[0]===-s.dir[0]&&v[1]===-s.dir[1]))s.next=v}
 function snakeTick(){var s=G.snake;if(!s||s.over)return;s.dir=s.next.slice();var head=[s.body[0][0]+s.dir[0],s.body[0][1]+s.dir[1]],eat=head[0]===s.food[0]&&head[1]===s.food[1];if(head[0]<0||head[0]>=16||head[1]<0||head[1]>=16||s.body.slice(0,eat?s.body.length:s.body.length-1).some(function(p){return p[0]===head[0]&&p[1]===head[1]})){s.over=true;clearInterval(G.loop);G.loop=null;gAward('snake',s.score);render();return}s.body.unshift(head);if(eat){s.score++;var free=[];for(var y=0;y<16;y++)for(var x=0;x<16;x++)if(!s.body.some(function(p){return p[0]===x&&p[1]===y}))free.push([x,y]);s.food=free.length?free[Math.floor(Math.random()*free.length)]:[-1,-1]}else s.body.pop();render()}
-function snakeHtml(){var s=G.snake,html='';for(var y=0;y<16;y++)for(var x=0;x<16;x++){var cl=s.body.some(function(p){return p[0]===x&&p[1]===y})?'sn':s.food[0]===x&&s.food[1]===y?'fd':'';html+='<div class="snakecell '+cl+'"></div>'}return'<div class="gstats"><div class="gstat"><b>'+s.score+'</b><small>Score</small></div><div class="gstat"><b>'+gBest('snake')+'</b><small>Best</small></div></div><div class="snakeboard" id="snakeboard">'+html+'</div><div class="gmsg">'+(s.over?'Game over — tap Restart.':'Eat the red dot. Don’t hit the walls or yourself.')+'</div><div class="gcontrols"><button data-a="snakeDir" data-id="up">↑</button><button data-a="snakeDir" data-id="left">←</button><button data-a="snakeDir" data-id="down">↓</button><button data-a="snakeDir" data-id="right">→</button></div>'}
-function memoryHtml(){var m=G.mem;return'<div class="gstats"><div class="gstat"><b>'+m.moves+'</b><small>Moves</small></div><div class="gstat"><b>'+m.matched.length/2+'/8</b><small>Pairs found</small></div></div><div class="memgrid">'+m.deck.map(function(v,i){var up=m.open.indexOf(i)>-1,hit=m.matched.indexOf(i)>-1;return'<button class="memcard '+(up?'up ':'')+(hit?'hit':'')+'" data-a="memflip" data-id="'+i+'">'+(up||hit?v:'?')+'</button>'}).join('')+'</div><div class="gmsg">'+(m.done?'All pairs found! Great memory.':'Find all 8 matching pairs.')+'</div><p class="m" style="text-align:center">Best moves: '+(gBest('memory')||'—')+' (lower is better)</p>'}
-function memFlip(i){var m=G.mem;if(m.lock||m.done||m.open.indexOf(i)>-1||m.matched.indexOf(i)>-1)return;m.open.push(i);if(m.open.length===2){m.moves++;var a=m.open[0],b=m.open[1];if(m.deck[a]===m.deck[b]){m.matched.push(a,b);m.open=[];if(m.matched.length===16){m.done=true;var old=gBest('memory');if(!old||m.moves<old){gSave('memory',m.moves);toast('New best — fewer moves!')}}}else{m.lock=true;render();setTimeout(function(){m.open=[];m.lock=false;render()},750);return}}render()}
+function snakeHtml(){var s=G.snake,html='';for(var y=0;y<16;y++)for(var x=0;x<16;x++){var cl=s.body.some(function(p){return p[0]===x&&p[1]===y})?'sn':s.food[0]===x&&s.food[1]===y?'fd':'';html+='<div class="snakecell '+cl+'"></div>'}return'<div class="gstats"><div class="gstat"><b>'+s.score+'</b><small>Score</small></div><div class="gstat"><b>'+gBest('snake')+'</b><small>Best</small></div></div><div class="snakeboard" id="snakeboard" role="img" aria-label="Snake board. Score '+s.score+'. '+(s.over?'Game over.':'Game in progress.')+'">'+html+'</div><div class="gmsg" role="status" aria-live="polite">'+(s.over?'Game over — tap Restart.':'Eat the red dot. Don’t hit the walls or yourself.')+'</div><div class="gcontrols" role="group" aria-label="Snake direction controls"><button type="button" data-a="snakeDir" data-id="up" aria-label="Move up">↑</button><button type="button" data-a="snakeDir" data-id="left" aria-label="Move left">←</button><button type="button" data-a="snakeDir" data-id="down" aria-label="Move down">↓</button><button type="button" data-a="snakeDir" data-id="right" aria-label="Move right">→</button></div>'}
+function memoryHtml(){var m=G.mem;return'<div class="gstats"><div class="gstat"><b>'+m.moves+'</b><small>Moves</small></div><div class="gstat"><b>'+m.matched.length/2+'/8</b><small>Pairs found</small></div></div><div class="memgrid" role="group" aria-label="Memory Match cards">'+m.deck.map(function(v,i){var up=m.open.indexOf(i)>-1,hit=m.matched.indexOf(i)>-1;return'<button type="button" class="memcard '+(up?'up ':'')+(hit?'hit':'')+'" data-a="memflip" data-id="'+i+'" aria-label="Card '+(i+1)+', '+(hit?'matched':up?'revealed '+v:'face down')+'" aria-pressed="'+(up||hit?'true':'false')+'">'+(up||hit?v:'?')+'</button>'}).join('')+'</div><div class="gmsg" role="status" aria-live="polite">'+(m.done?'All pairs found! Great memory.':'Find all 8 matching pairs.')+'</div><p class="m" style="text-align:center">Best moves: '+(gBest('memory')||'—')+' (lower is better)</p>'}
 function tttWinner(c){var lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(var i=0;i<lines.length;i++){var l=lines[i];if(c[l[0]]&&c[l[0]]===c[l[1]]&&c[l[1]]===c[l[2]])return c[l[0]]}return c.every(Boolean)?'draw':''}
 function tttPlay(i){var t=G.ttt;if(t.over||t.cells[i])return;t.cells[i]=t.turn;var w=tttWinner(t.cells);if(w){t.over=true;t.msg=w==='draw'?'It’s a draw!':w+' wins!';if(w!=='draw'){var key='ttt_'+w;gSave(key,gBest(key)+1)}}else{t.turn=t.turn==='X'?'O':'X';t.msg='Your turn — '+t.turn}render()}
-function tttHtml(){var t=G.ttt;return'<div class="gstats"><div class="gstat"><b>'+gBest('ttt_X')+'</b><small>X wins</small></div><div class="gstat"><b>'+gBest('ttt_O')+'</b><small>O wins</small></div></div><div class="tttgrid">'+t.cells.map(function(v,i){return'<button class="tttcell" data-a="tttplay" data-id="'+i+'">'+v+'</button>'}).join('')+'</div><div class="gmsg">'+t.msg+'</div>'}
+function tttHtml(){var t=G.ttt;return'<div class="gstats"><div class="gstat"><b>'+gBest('ttt_X')+'</b><small>X wins</small></div><div class="gstat"><b>'+gBest('ttt_O')+'</b><small>O wins</small></div></div><div class="tttgrid" role="group" aria-label="Tic-Tac-Toe board">'+t.cells.map(function(v,i){return'<button type="button" class="tttcell" data-a="tttplay" data-id="'+i+'" aria-label="Cell '+(i+1)+', '+(v||'empty')+'" aria-pressed="'+(v?'true':'false')+'">'+v+'</button>'}).join('')+'</div><div class="gmsg" role="status" aria-live="polite">'+t.msg+'</div>'}
 function reactTap(){
  if(AR.stage==='idle'||AR.stage==='early'||AR.stage==='done'){clearTimeout(AR.timer);AR.stage='wait';AR.score=0;render();AR.timer=setTimeout(function(){AR.stage='ready';AR.started=Date.now();render()},1500+Math.floor(Math.random()*2500));return}
  if(AR.stage==='wait'){clearTimeout(AR.timer);AR.stage='early';render();return}
@@ -672,7 +698,7 @@ function render(){
   $('#app').innerHTML=h;$('#nv').innerHTML=nav();
   var ed=(S.tab==='v'&&S.pid)?po(fo(S.fid),S.pid):null;
   document.body.classList.toggle('ed',!!ed);$('#eab').innerHTML=ed?bar(ed):'';
-  if(chg){if(ed)window.scrollTo(0,0);else if(S.sy!=null){window.scrollTo(0,S.sy);S.sy=null}}
+  if(chg){if(ed)window.scrollTo(0,0);else if(S.sy!=null){window.scrollTo(0,S.sy);S.sy=null}if(!ed){var main=$('#app');if(main){try{main.focus({preventScroll:true})}catch(focusErr){main.focus()}}}}
   if(ed&&S.nw){S.nw=0;var tb=$('#pb');if(tb&&!ed.body)tb.focus()}
   var nb=$('.tb');if(nb){var on=$('.ch.on');if(S.ts&&on){on.scrollIntoView({inline:'center',block:'nearest'});S.ts=0}else nb.scrollLeft=sl}
   var n=$('#nfn');if(n)n.focus();
@@ -757,6 +783,8 @@ document.addEventListener('click',function(e){
  var t=e.target.closest('[data-a]');if(!t)return;
  var a=t.dataset.a,id=t.dataset.id,f=S.fid?fo(S.fid):null,p=f&&S.pid?po(f,S.pid):null;
  if(a==='eggtap'){eggTap();return}
+ else if(a==='fullbackup'){downloadAppBackup();return}
+ else if(a==='fullrestore'){$('#fullRestore').click();return}
  else if(a==='gradcopy'){copyText($('#gradCss')?$('#gradCss').value:'');return}
  else if(a==='toolrun'){toolRun();return}
  else if(a==='toolclear'){if($('#toolIn'))$('#toolIn').value='';if($('#toolOut'))$('#toolOut').value='';toolCount();return}
@@ -861,6 +889,7 @@ $('#up').addEventListener('change',function(e){
  fs.forEach(function(x){var r=new FileReader();r.onload=function(){f.files.unshift({id:uid(),title:x.name.replace(/\.(txt|md)$/i,''),body:String(r.result),t:Date.now(),pin:0});if(--left===0){save();render();toast('Uploaded')}};r.onerror=function(){if(--left===0){save();render()}};r.readAsText(x)});
  e.target.value=''});
 document.addEventListener('change',function(e){if(e.target.id==='so'){setUI('sort',e.target.value);render()}else if(e.target.id==='efs'){setUI('efs',+e.target.value);render()}});
+$('#fullRestore').addEventListener('change',function(e){var file=e.target.files&&e.target.files[0];restoreAppBackupFile(file);e.target.value=''});
 $('#rf').addEventListener('change',function(e){var x=e.target.files[0];if(!x)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!(d.f||d.folders))throw 0;d=norm(d);U=JSON.stringify(D);if(S.rm==='m'){d.f.forEach(function(nf){var ef=fo(nf.id);if(!ef){D.f.push(nf);return}nf.files.forEach(function(q){if(!po(ef,q.id))ef.files.push(q)})})}else D=d;save();render();toast(S.rm==='m'?'Merged':'Restored',1)}catch(er){toast('Not a valid backup file')}};r.readAsText(x);e.target.value=''});
 document.addEventListener('keydown',function(e){var tg=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(tg&&tg.tagName||''),k=(e.key||'').toLowerCase();
  if((e.ctrlKey||e.metaKey)&&k==='k'){e.preventDefault();cmdOpen();return}
