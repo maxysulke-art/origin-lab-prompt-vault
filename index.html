@@ -45,7 +45,12 @@ h2{font-size:.72rem;font-weight:650;color:var(--mut);margin:26px 2px 10px;letter
 .tl.n{background:var(--s2);color:var(--mut);box-shadow:inset 0 0 0 1px var(--ln)}
 .tl.a{background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 32%,transparent)}
 .rt{flex:1;min-width:0;display:flex;flex-direction:column}
-.rt b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt b{font-weight:600;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.qc{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:var(--mut)}.qc:active{background:var(--s2);color:var(--fg)}
+.mo{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
+.ms{width:100%;max-height:85vh;overflow:auto;background:var(--bg);color:var(--fg);padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0}
+.ml{display:block;font-size:.82rem;color:var(--mut);margin:10px 2px 4px}
+.bn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;margin:0 0 14px;background:var(--s1);border:1px solid var(--ln);border-radius:16px;font-size:.88rem}.bn span{flex:1 1 100%}
 .rt small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem}
 .vt{font-family:var(--mono);font-weight:600;font-size:1.02rem}
 .pin{color:var(--ac)}
@@ -317,7 +322,7 @@ function toast(m,u){var e=$('#t');e.innerHTML='<span>'+esc(m)+'</span>'+(u?'<but
 function cnt(n){return n+(n===1?' prompt':' prompts')}
 function ago(t){if(!t)return'';var m=Math.round((Date.now()-t)/6e4);if(m<1)return'just now';if(m<60)return m+'m ago';var h=Math.round(m/60);if(h<24)return h+'h ago';var d=Math.round(h/24);return d<30?d+'d ago':new Date(t).toLocaleDateString()}
 function allP(){var a=[];D.f.forEach(function(f){f.files.forEach(function(p){a.push([f,p])})});return a}
-function rowP(f,p,sf){return'<button class="row" data-a="op" data-f="'+f.id+'" data-id="'+p.id+'"><span class="tl '+(p.pin?'a':'n')+'">'+ic('doc')+'</span><span class="rt"><b>'+esc(p.title||'Untitled prompt')+'</b><small>'+(sf?esc(f.name)+': ':'')+esc((p.body||'').slice(0,80).replace(/\s+/g,' '))+'</small></span>'+(p.pin?'<span class="pin">'+ic('star',1,18)+'</span>':'')+'</button>'}
+function rowP(f,p,sf){return'<button class="row" data-a="op" data-f="'+f.id+'" data-id="'+p.id+'"><span class="tl '+(p.pin?'a':'n')+'">'+ic('doc')+'</span><span class="rt"><b>'+esc(p.title||'Untitled prompt')+'</b><small>'+(sf?esc(f.name)+': ':'')+esc((p.body||'').slice(0,80).replace(/\s+/g,' '))+'</small></span>'+'<span class="qc" data-a="qc" data-f="'+f.id+'" data-id="'+p.id+'" aria-label="Copy">'+ic('copy',0,18)+'</span>'+(p.pin?'<span class="pin">'+ic('star',1,18)+'</span>':'')+'</button>'}
 function lstP(a,sf,emp){return a.length?'<div class="lst">'+a.map(function(x){return rowP(x[0],x[1],sf)}).join('')+'</div>':'<div class="e"><div class="eb">'+ic('doc',0,26)+'</div>'+emp+'</div>'}
 function hdr(){
  var f=S.fid?fo(S.fid):null,p=S.pid&&f?po(f,S.pid):null;
@@ -327,7 +332,7 @@ function hdr(){
  return'<div class="top"><span class="logo">'+ic('vault',0,26)+'</span><div><h1 class="gt">Origin Lab Prompt Vault</h1><small>'+D.f.length+' versions, '+cnt(n)+'</small></div><button class="ib'+(S.tb?' on':'')+'" data-a="tbar" aria-label="Themes" aria-expanded="'+(S.tb?'true':'false')+'">'+ic('palette',0,22)+'</button></div>'+(S.tb?tbar():'')}
 function vault(){
  var a=allP(),pn=a.filter(function(x){return x[1].pin}),rc=a.slice().sort(function(x,y){return(y[1].t||0)-(x[1].t||0)}).slice(0,3),h='';
- if(pn.length&&!D.hp)h+='<h2>Pinned</h2>'+lstP(pn,1);
+ h+=bnr(a.length);if(pn.length&&!D.hp)h+='<h2>Pinned</h2>'+lstP(pn,1);
  if(rc.length&&rc[0][1].t&&!D.hr)h+='<h2>Recently edited</h2>'+lstP(rc,1);
  h+='<div class="hd"><h2>Versions</h2><button class="bt" data-a="newf">'+ic('plus',0,18)+'New version</button></div><div style="height:10px"></div>';
  if(S.nf)h+='<div class="bar"><input id="nfn" class="in" style="flex:1;margin:0" placeholder="Version name, for example V3.3" aria-label="Version name"><button class="bt p" data-a="nfok">Add</button></div>';
@@ -346,7 +351,7 @@ function cards(l){return Object.keys(TH).filter(function(n){return!!TH[n][1]===l
 function theme(){
  return'<p class="m" style="margin:0 0 4px">Each style changes colors, shapes and where the navigation icons sit.</p><h2 style="margin-top:14px">Dark themes</h2><div class="thg">'+cards(false)+'</div><h2>Light themes</h2><div class="thg">'+cards(true)+'</div><h2>Home screen</h2><button class="tg'+(D.hp?'':' on')+'" data-a="hp" role="switch" aria-checked="'+(D.hp?'false':'true')+'"><span class="rt"><b>Show Pinned</b><small class="m">Pinned prompts at the top of the vault</small></span><i></i></button><button class="tg'+(D.hr?'':' on')+'" data-a="hr" role="switch" aria-checked="'+(D.hr?'false':'true')+'"><span class="rt"><b>Show Recently edited</b><small class="m">Your latest three prompts</small></span><i></i></button><h2>Display</h2><button class="tg'+(D.oled?' on':'')+'" data-a="oled" role="switch" aria-checked="'+(D.oled?'true':'false')+'"><span class="rt"><b>Pure black</b><small class="m">Deeper background on dark themes, saves battery on OLED screens</small></span><i></i></button>'}
 function data(){
- return'<h2 style="margin-top:6px">Backup</h2><p class="m" style="margin:0 0 10px">Back up puts all your prompts in the box and copies them. Paste a saved backup into the box and tap Restore to bring it back.</p><textarea id="bx" class="in" style="min-height:140px" aria-label="Backup data"></textarea><div class="bar"><button class="bt p" data-a="bk">'+ic('copy',0,18)+'Back up</button><button class="bt" data-a="dl">'+ic('dl',0,18)+'Download file</button><button class="bt d" data-a="rs">Restore</button></div>'}
+ return'<h2 style="margin-top:6px">Backup</h2><p class="m" style="margin:0 0 6px">Last backup: '+(LB()?ago(LB()):'never')+'</p><p class="m" style="margin:0 0 10px">Back up puts all your prompts in the box and copies them. Paste a saved backup into the box and tap Restore to bring it back.</p><textarea id="bx" class="in" style="min-height:140px" aria-label="Backup data"></textarea><div class="bar"><button class="bt p" data-a="bk">'+ic('copy',0,18)+'Back up</button><button class="bt" data-a="dl">'+ic('dl',0,18)+'Download file</button><button class="bt d" data-a="rs">Restore</button></div>'}
 function nav(){return[['v','Vault','vault'],['s','Search','search'],['t','Theme','theme'],['d','Backup','data']].map(function(x){return'<button data-a="tab" data-id="'+x[0]+'" class="'+(S.tab===x[0]?'on':'')+'" aria-label="'+x[1]+'">'+ic(x[2],0,22)+x[1]+'</button>'}).join('')}
 function render(){
  try{
@@ -369,6 +374,18 @@ function copyText(t){
  try{navigator.clipboard.writeText(t).then(function(){toast('Copied')},function(){fb();toast('Copied')})}catch(e){fb();toast('Copied')}}
 function fill(b){var v=[];(b.match(/\{\{[^}]+\}\}/g)||[]).forEach(function(x){if(v.indexOf(x)<0)v.push(x)});
  for(var i=0;i<v.length;i++){var r=window.prompt('Fill in '+v[i].slice(2,-2).trim());if(r===null)return null;b=b.split(v[i]).join(r)}return b}
+function vars(b){var v=[];(b.match(/\{\{[^}]+\}\}/g)||[]).forEach(function(x){if(v.indexOf(x)<0)v.push(x)});return v}
+function VS(){try{return JSON.parse(localStorage.getItem('olpv1_vars'))||{}}catch(e){return{}}}
+function fillAsk(b,cb){var v=vars(b);if(!v.length){cb(b);return}
+ var m=VS(),o=document.createElement('div');o.className='mo';
+ o.innerHTML='<div class="ms"><h2 style="margin:0 0 6px">Fill in the blanks</h2>'+v.map(function(x){var n=x.slice(2,-2).trim();return'<label class="ml">'+esc(n)+'</label><textarea class="in mi" rows="1">'+esc(m[n]||'')+'</textarea>'}).join('')+'<div class="bar"><button class="bt p" id="mok">'+ic('copy',0,18)+'Copy</button><button class="bt" id="mcn">Cancel</button></div></div>';
+ document.body.appendChild(o);o.querySelector('.mi').focus();
+ o.querySelector('#mcn').onclick=function(){o.remove()};
+ o.onclick=function(e){if(e.target===o)o.remove()};
+ o.querySelector('#mok').onclick=function(){var r=b,sv=VS(),f=o.querySelectorAll('.mi');v.forEach(function(x,i){var n=x.slice(2,-2).trim();sv[n]=f[i].value;r=r.split(x).join(f[i].value)});try{localStorage.setItem('olpv1_vars',JSON.stringify(sv))}catch(e){}o.remove();cb(r)}}
+function LB(){try{return+localStorage.getItem('olpv1_lb')||0}catch(e){return 0}}
+function setLB(){try{localStorage.setItem('olpv1_lb',Date.now())}catch(e){}}
+function bnr(n){var s=0;try{s=+localStorage.getItem('olpv1_sn')||0}catch(e){}var l=LB(),w=Date.now();if(!n||w-l<6048e5||w-s<1728e5)return'';return'<div class="bn"><span>'+(l?'Last backup '+ago(l)+'.':'No backup yet.')+' Save one so your prompts stay safe.</span><button class="bt p" data-a="bnow">Back up</button><button class="bt" data-a="bsn">Later</button></div>'}
 function del(fn,m){U=JSON.stringify(D);fn();save();toast(m,1)}
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-a]');if(!t)return;
@@ -384,7 +401,10 @@ document.addEventListener('click',function(e){
  else if(a==='up'){$('#up').click();return}
  else if(a==='dup'){var c={id:uid(),title:p.title+' (copy)',body:p.body,t:Date.now(),pin:0};f.files.unshift(c);S.pid=c.id;save();toast('Duplicated')}
  else if(a==='pinp'){p.pin=p.pin?0:1;save();toast(p.pin?'Pinned':'Unpinned')}
- else if(a==='copy'){var b=fill(p.body);if(b!==null)copyText(b);return}
+ else if(a==='copy'){fillAsk(p.body,copyText);return}
+ else if(a==='qc'){var qf=fo(t.dataset.f),qp=po(qf,t.dataset.id);if(qp)fillAsk(qp.body,copyText);return}
+ else if(a==='bnow'){S.tab='d';S.fid=null;S.pid=null}
+ else if(a==='bsn'){try{localStorage.setItem('olpv1_sn',Date.now())}catch(e){}}
  else if(a==='shr'){navigator.share({title:p.title,text:p.body}).catch(function(){});return}
  else if(a==='delp'){del(function(){f.files=f.files.filter(function(x){return x.id!==p.id});S.pid=null},'Prompt deleted')}
  else if(a==='delf'){del(function(){D.f=D.f.filter(function(x){return x.id!==f.id});S.fid=null},'Version deleted')}
@@ -394,8 +414,8 @@ document.addEventListener('click',function(e){
  else if(a==='hp'){D.hp=D.hp?0:1;save()}
  else if(a==='hr'){D.hr=D.hr?0:1;save()}
  else if(a==='oled'){D.oled=D.oled?0:1;save()}
- else if(a==='bk'){var j=JSON.stringify(D);$('#bx').value=j;copyText(j);return}
- else if(a==='dl'){var bl=new Blob([JSON.stringify(D)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='prompt-vault-backup.json';document.body.appendChild(l);l.click();l.remove();return}
+ else if(a==='bk'){var j=JSON.stringify(D);$('#bx').value=j;copyText(j);setLB();return}
+ else if(a==='dl'){var bl=new Blob([JSON.stringify(D)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='prompt-vault-backup.json';document.body.appendChild(l);l.click();l.remove();setLB();return}
  else if(a==='rs'){try{var d=JSON.parse($('#bx').value);if(!d||!(d.f||d.folders))throw 0;U=JSON.stringify(D);D=norm(d);save();toast('Restored',1)}catch(x){toast('Paste a valid backup in the box first');return}}
  render()});
 document.addEventListener('input',function(e){
