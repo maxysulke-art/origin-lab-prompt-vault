@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Origin Lab Prompt Vault</title>
+<title>Origin Lab — Prompt Vault & Arcade</title>
+<meta name="description" content="An offline-first creative workspace for prompts, experiments and quick games.">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -232,6 +233,7 @@ body[data-fam=aqua] nav .on{background:linear-gradient(180deg,#8fd6ff 0,#1f9bf0 
 .sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 20px}
 .sc{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:2px}.sc b{font-size:1.6rem;line-height:1.1}.sc small{color:var(--mut);font-size:.78rem}
 .nb{display:none}
+.labcard{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 13%,var(--s1)),var(--s1));border:1px solid color-mix(in srgb,var(--ac) 35%,var(--ln));border-radius:var(--r);padding:16px;margin:16px 0}.labgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.labtile{border:1px solid var(--ln);background:var(--s1);border-radius:15px;padding:13px;text-align:left;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.labtile b{font-size:.94rem}.labtile small{color:var(--mut)}.reactpad{width:100%;min-height:210px;border:1px solid var(--ln);border-radius:22px;background:var(--s1);font-size:1.15rem;font-weight:750;display:grid;place-items:center;text-align:center;padding:22px;touch-action:manipulation}.reactpad.wait{background:#8a3b32;color:#fff}.reactpad.ready{background:#237b52;color:#fff}.reactpad:disabled{opacity:1}
 @media(min-width:560px){.sg{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:900px){
 body nav#nv{position:fixed;left:0;top:0;bottom:0;right:auto;transform:none;width:232px;height:auto;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:20px 12px;border:0;border-right:1px solid var(--ln);border-radius:0;background:color-mix(in srgb,var(--bg) 92%,#000);box-shadow:none}
@@ -268,7 +270,7 @@ mark.fv{color:var(--fg);background:color-mix(in srgb,var(--ac) 28%,transparent)}
 mark.fe{opacity:.75}
 .ew{position:relative;background:var(--s1);border:var(--bd) solid var(--ln);border-radius:min(var(--rb),22px);box-shadow:var(--shi);min-height:44vh;margin:0 0 8px}
 .ew:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
-.hl,.ta{font:15px/1.65 var(--mono);letter-spacing:0;padding:14px 15px;margin:0;border:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4;text-align:left}
+.hl,.ta{font:var(--efs,15px)/1.65 var(--mono);letter-spacing:0;padding:14px 15px;margin:0;border:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4;text-align:left}
 .hl{min-height:calc(44vh - 2px);color:var(--fg);pointer-events:none;-webkit-user-select:none;user-select:none}
 .ta{position:absolute;inset:0;display:block;width:100%;height:100%;resize:none;overflow:hidden;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--fg);outline:0;text-shadow:none;border-radius:inherit}
 .ta::placeholder{color:var(--mut);-webkit-text-fill-color:var(--mut);opacity:.8}
@@ -297,6 +299,10 @@ body.ed .top{margin-bottom:12px}
 body.ed #t{bottom:calc(84px + var(--kb,0px) + env(safe-area-inset-bottom,0px))}
 @media(max-width:899px){body.ed nav#nv{display:none}}
 @media(min-width:900px){.eab{left:232px}.eai{max-width:796px}}
+.dm{display:none!important}
+nav button .ll{display:none}
+@media(min-width:900px){body nav#nv button.dm{display:flex!important}nav button .sl{display:none}nav button .ll{display:inline}}
+nav button .sl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -308,7 +314,7 @@ body.ed #t{bottom:calc(84px + var(--kb,0px) + env(safe-area-inset-bottom,0px))}
 <input type="file" id="up" accept=".txt,.md,text/plain,text/markdown" multiple hidden>
 <div id="t" role="status"></div>
 <script>
-var K='olpv1',S={tab:'v',fid:null,pid:null,q:'',nf:0,tb:0,ts:0},D=null,U=null,LK='',raw=null;
+var K='olpv1',S={tab:'v',fid:null,pid:null,q:'',nf:0,tb:0,ts:0},D=null,U=null,LK='',raw=null,AR={stage:'idle',started:0,score:0,best:0,timer:null};
 function norm(d){
  var o={f:[],ac:'origin',oled:0};
  if(!d||typeof d!=='object'){o.f=['V2.6','V2.7','V2.8','V2.9','V3','V3.1','V3.2'].map(function(n){return{id:uid(),name:n,files:[]}});return o}
@@ -321,7 +327,7 @@ function norm(d){
    var b=p.body!=null?p.body:p.text!=null?p.text:p.content!=null?p.content:'';
    return{id:String(p.id||uid()),title:String(p.title||p.name||''),body:String(b),t:+p.t||0,pin:p.pin?1:0,tags:Array.isArray(p.tags)?p.tags.map(String):[],cat:String(p.cat||''),desc:String(p.desc||''),h:Array.isArray(p.h)?p.h.slice(0,15):[]}})})});
  if(typeof d.ac==='string')o.ac=d.ac;
- o.oled=d.oled?1:0;o.hp=d.hp?1:0;o.hr=d.hr?1:0;return o}
+ o.oled=d.oled?1:0;o.hp=d.hp?1:0;o.hr=d.hr?1:0;o.ca=/^#[0-9a-f]{6}$/i.test(d.ca||'')?d.ca:'';return o}
 try{raw=localStorage.getItem(K)}catch(e){}
 try{D=JSON.parse(raw)}catch(e){D=null}
 D=norm(D);
@@ -358,7 +364,7 @@ var DEF={r:'18px',rb:'14px',bd:'1px',shc:'0 6px 20px rgba(0,0,0,.25)',shb:'none'
 function applyTheme(){var k=TH[D.ac]?D.ac:'origin';D.ac=k;var t=TH[k],r=document.documentElement.style,b=document.body,x=t[15]||{};
  ['ac','ac2','bg','s1','s2','ln','fg','mut','on'].forEach(function(n,i){r.setProperty('--'+n,t[i+2])});
  Object.keys(DEF).forEach(function(n){r.setProperty('--'+n,x[n]!=null?x[n]:DEF[n])});
- r.colorScheme=t[1]?'light':'dark';
+ if(D.ca)r.setProperty('--ac',D.ca);r.colorScheme=t[1]?'light':'dark';
  b.setAttribute('data-nav',t[11]);b.setAttribute('data-lay',t[12]);b.setAttribute('data-fam',t[13]);
  if(t[14])b.setAttribute('data-flat','');else b.removeAttribute('data-flat');
  if(t[1])b.setAttribute('data-light','');else b.removeAttribute('data-light');
@@ -372,6 +378,7 @@ vault:'M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM1
 folder:'M3 8a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.4.6L11.4 8H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
 doc:'M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M9 13h6M9 17h4',
 search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20.5 20.5l-4.6-4.6',
+gamepad:'M6 10h12a4 4 0 0 1 3.8 5l-.7 2.3a2 2 0 0 1-3.2 1l-2.2-1.8h-3.4l-2.2 1.8a2 2 0 0 1-3.2-1L4.2 15A4 4 0 0 1 8 10zM8 13v4M6 15h4M16 14h.01M18 16h.01',
 palette:'M12 3a9 9 0 1 0 0 18c1.1 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8zM7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01',
 theme:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18',
 data:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
@@ -386,7 +393,9 @@ trash:'M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4
 clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
 more:'M5 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0',
 vars:'M9 4C7 4 6.5 5 6.5 6.5v2c0 1.5-1 3.5-2.5 3.5 1.5 0 2.5 2 2.5 3.5v2c0 1.5.5 2.5 2.5 2.5M15 4c2 0 2.5 1 2.5 2.5v2c0 1.5 1 3.5 2.5 3.5-1.5 0-2.5 2-2.5 3.5v2c0 1.5-.5 2.5-2.5 2.5',
-x:'M6 6l12 12M18 6L6 18'};
+x:'M6 6l12 12M18 6L6 18',
+wand:'M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',
+sliders:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4'};
 function ic(n,f,s){s=s||20;var d=IC[n],fp=n==='theme'?'M12 3a9 9 0 0 0 0 18z':DU[n]?d:'';
  return'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="'+(f?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(fp?'<path class="d" d="'+fp+'"/>':'')+'<path d="'+d+'"/></svg>'}
 function $(s){return document.querySelector(s)}
@@ -395,11 +404,11 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function fo(id){return D.f.filter(function(x){return x.id===id})[0]}
 function po(f,id){return f&&f.files.filter(function(x){return x.id===id})[0]}
-function save(){try{localStorage.setItem(K,JSON.stringify(D));return 1}catch(e){toast('Could not save. Browser storage is blocked.');return 0}}
+function save(){try{var next=JSON.stringify(D),prev=localStorage.getItem(K);if(prev&&prev!==next&&prev.length<1800000){try{var ring=JSON.parse(localStorage.getItem('olpv1_safety')||'[]');ring.unshift({at:Date.now(),data:prev});localStorage.setItem('olpv1_safety',JSON.stringify(ring.slice(0,2)))}catch(x){}}localStorage.setItem(K,next);return 1}catch(e){toast('Could not save. Browser storage may be full or blocked.');return 0}}
 function toast(m,u){var e=$('#t');e.innerHTML='<span>'+esc(m)+'</span>'+(u?'<button data-a="undo">Undo</button>':'');e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},u?5000:1800)}
 function tgt(){var f=fo(S.fid)||D.f[0];if(!f){f={id:uid(),name:'My Prompts',files:[]};D.f.push(f)}return f}
 function dash(){var a=allP(),n=a.length,up=a.filter(function(x){return(x[1].t||0)>Date.now()-6048e5}).length,pn=a.filter(function(x){return x[1].pin}).length,st=[['Prompts',n],['Collections',D.f.length],['Favorites',pn],['Updated, 7 days',up]];
- return'<section class="hero"><div class="hh">Your prompt library, reimagined.</div><p class="m">Everything you create, organize and reuse — all in one workspace.</p><div class="bar"><button class="bt p" data-a="qnew">'+ic('plus',0,18)+'New prompt</button><button class="bt" data-a="tpls">'+ic('layers',0,18)+'Templates</button><button class="bt" data-a="up">'+ic('up',0,18)+'Import</button></div></section><div class="sg">'+st.map(function(x){return'<div class="sc"><b>'+x[1]+'</b><small>'+x[0]+'</small></div>'}).join('')+'</div>'+(n?'':'<div class="e"><div class="eb">'+ic('doc',0,26)+'</div><b>Your library is empty</b><br>Create your first prompt, or start from a template.</div>')+vault()}
+ return'<section class="hero"><div class="hh">Your prompt library, reimagined.</div><p class="m">Everything you create, organize and reuse — all in one workspace.</p><div class="bar"><button class="bt p" data-a="qnew">'+ic('plus',0,18)+'New prompt</button><button class="bt" data-a="tpls">'+ic('layers',0,18)+'Templates</button><button class="bt" data-a="up">'+ic('up',0,18)+'Import</button></div></section><section class="labcard"><div class="hd" style="margin:0 0 8px"><h2 style="margin:0">Origin Lab</h2><span class="m">Your creative playground</span></div><div class="labgrid"><button class="labtile" data-a="go" data-id="a"><b>🎮 Arcade</b><small>Quick games & personal bests</small></button><div class="labtile"><b>🧪 Playground</b><small>Experiments — coming in Phase 2</small></div><div class="labtile"><b>🧰 Toolbox</b><small>Handy utilities — coming soon</small></div><div class="labtile"><b>🏆 Trophy Room</b><small>Your milestones — coming soon</small></div></div></section><div class="sg">'+st.map(function(x){return'<div class="sc"><b>'+x[1]+'</b><small>'+x[0]+'</small></div>'}).join('')+'</div>'+(n?'':'<div class="e"><div class="eb">'+ic('doc',0,26)+'</div><b>Your library is empty</b><br>Create your first prompt, or start from a template.</div>')+vault()}
 function cnt(n){return n+(n===1?' prompt':' prompts')}
 function ago(t){if(!t)return'';var m=Math.round((Date.now()-t)/6e4);if(m<1)return'just now';if(m<60)return m+'m ago';var h=Math.round(m/60);if(h<24)return h+'h ago';var d=Math.round(h/24);return d<30?d+'d ago':new Date(t).toLocaleDateString()}
 function allP(){var a=[];D.f.forEach(function(f){f.files.forEach(function(p){a.push([f,p])})});return a}
@@ -410,11 +419,11 @@ function hdr(){
  if(p)return'<div class="top"><button class="ib" data-a="back" aria-label="Back">'+ic('back')+'</button><div style="min-width:0;flex:1"><h1>Edit prompt</h1><small>'+esc(f.name)+' · <span id="sv">Saved</span></small></div><button class="ib'+(p.pin?' on':'')+'" data-a="pinp" aria-pressed="'+(p.pin?'true':'false')+'" aria-label="Favorite">'+ic('star',p.pin,22)+'</button></div>';
  if(f)return'<div class="top"><button class="ib" data-a="home" aria-label="Back to vault">'+ic('back')+'</button><div><h1 class="vt">'+esc(f.name)+'</h1><small>'+cnt(f.files.length)+'</small></div></div>';
  var n=allP().length;
- return'<div class="top"><span class="logo">'+ic('vault',0,26)+'</span><div><h1 class="gt">Origin Lab</h1><small>Think better. Prompt smarter.</small></div><button class="ib'+(S.tb?' on':'')+'" data-a="tbar" aria-label="Themes" aria-expanded="'+(S.tb?'true':'false')+'">'+ic('palette',0,22)+'</button></div>'+(S.tb?tbar():'')}
-function vault(){
+ return'<div class="top"><span class="logo">'+ic('vault',0,26)+'</span><div style="flex:1;min-width:0"><h1 class="gt">Origin Lab</h1><small>Think better. Prompt smarter.</small></div><button class="ib" data-a="cmd" aria-label="Search and commands">'+ic('search',0,22)+'</button><button class="ib'+(S.tb?' on':'')+'" data-a="tbar" aria-label="Themes" aria-expanded="'+(S.tb?'true':'false')+'">'+ic('palette',0,22)+'</button></div>'+(S.tb?tbar():'')}
+function vault(co){
  var a=allP(),pn=a.filter(function(x){return x[1].pin}),rc=a.slice().sort(function(x,y){return(y[1].t||0)-(x[1].t||0)}).slice(0,3),h='';
- h+=bnr(a.length);if(pn.length&&!D.hp)h+='<h2>Favorites</h2>'+lstP(pn,1);
- if(rc.length&&rc[0][1].t&&!D.hr)h+='<h2>Recent prompts</h2>'+lstP(rc,1);
+ if(!co)h+=bnr(a.length);if(!co&&pn.length&&!D.hp)h+='<h2>Favorites</h2>'+lstP(pn,1);
+ if(!co&&rc.length&&rc[0][1].t&&!D.hr)h+='<h2>Recent prompts</h2>'+lstP(rc,1);
  h+='<div class="hd"><h2>Collections</h2><button class="bt" data-a="newf">'+ic('plus',0,18)+'New collection</button></div><div style="height:10px"></div>';
  if(S.nf)h+='<div class="bar"><input id="nfn" class="in" style="flex:1;margin:0" placeholder="Version name, for example V3.3" aria-label="Version name"><button class="bt p" data-a="nfok">Add</button></div>';
  return h+'<div class="lst vl">'+D.f.map(function(f){var l=f.files.reduce(function(m,p){return Math.max(m,p.t||0)},0);return'<button class="row" style="--h:'+hue(f.name)+'" data-a="of" data-id="'+f.id+'"><span class="tl" style="--h:'+hue(f.name)+'">'+ic('folder',0,22)+'</span><span class="rt"><b class="vt">'+esc(f.name)+'</b><small>'+cnt(f.files.length)+(l?' · '+ago(l):'')+'</small></span><span class="chev">'+ic('chev',0,18)+'</span></button>'}).join('')+'</div>'}
@@ -437,9 +446,9 @@ function edInput(){var f=fo(S.fid),p=po(f,S.pid);if(!p)return;var b=p.body,h=$('
  var s=$('#st');if(s)s.textContent=stats(b);var c=$('#vc');if(c)c.innerHTML=vchips(b);
  var l=$('#fl');if(l){var n=vars(b).length;l.textContent=n?'Fill ('+n+')':'Fill'}
  p.t=Date.now();sched()}
-function openEd(fid,pid,nw){if(!S.pid)S.rt={tab:S.tab,fid:S.fid,sy:window.scrollY||0};S.tab='v';S.fid=fid;S.pid=pid;S.nw=nw?1:0;
+function openEd(fid,pid,nw){if(!S.pid)S.rt={tab:S.tab,fid:S.fid,sy:window.scrollY||0,nv:S.nv};S.tab='v';S.fid=fid;S.pid=pid;S.nw=nw?1:0;rcAdd(fid,pid);
  try{if(!(history.state&&history.state.ed))history.pushState({ed:1},'')}catch(e){}}
-function closeEd(){flush();var r=S.rt;S.pid=null;if(r){S.tab=r.tab;S.fid=r.fid;S.sy=r.sy;S.rt=null}}
+function closeEd(){flush();var r=S.rt;S.pid=null;if(r){S.tab=r.tab;S.fid=r.fid;S.sy=r.sy;S.nv=r.nv||'';S.rt=null}}
 function dropEd(){try{if(history.state&&history.state.ed)history.back()}catch(e){}}
 function leaveEd(){closeEd();dropEd()}
 function bar(p){var n=vars(p.body).length;
@@ -472,14 +481,89 @@ function theme(){
  return'<p class="m" style="margin:0 0 4px">Each style changes colors, shapes and where the navigation icons sit.</p><h2 style="margin-top:14px">Dark themes</h2><div class="thg">'+cards(false)+'</div><h2>Light themes</h2><div class="thg">'+cards(true)+'</div><h2>Home screen</h2><button class="tg'+(D.hp?'':' on')+'" data-a="hp" role="switch" aria-checked="'+(D.hp?'false':'true')+'"><span class="rt"><b>Show Favorites</b><small class="m">Favorite prompts at the top of Home</small></span><i></i></button><button class="tg'+(D.hr?'':' on')+'" data-a="hr" role="switch" aria-checked="'+(D.hr?'false':'true')+'"><span class="rt"><b>Show Recently edited</b><small class="m">Your latest three prompts</small></span><i></i></button><h2>Display</h2><button class="tg'+(D.oled?' on':'')+'" data-a="oled" role="switch" aria-checked="'+(D.oled?'true':'false')+'"><span class="rt"><b>Pure black</b><small class="m">Deeper background on dark themes, saves battery on OLED screens</small></span><i></i></button>'}
 function data(){
  return'<h2 style="margin-top:6px">Backup</h2><p class="m" style="margin:0 0 6px">Last backup: '+(LB()?ago(LB()):'never')+'</p><p class="m" style="margin:0 0 10px">Back up puts all your prompts in the box and copies them. Paste a saved backup into the box and tap Restore to bring it back.</p><textarea id="bx" class="in" style="min-height:140px" aria-label="Backup data"></textarea><div class="bar"><button class="bt p" data-a="bk">'+ic('copy',0,18)+'Back up</button><button class="bt" data-a="dl">'+ic('dl',0,18)+'Download file</button><button class="bt d" data-a="rs">Restore</button></div><h2>Files</h2><div class="bar"><button class="bt" data-a="rfm" data-m="r">Restore file</button><button class="bt" data-a="rfm" data-m="m">Merge file</button></div><h2>Tools</h2><div class="bar"><button class="bt" data-a="dfs">Find duplicates</button></div>'}
-function nav(){var at=S.pid&&S.rt?S.rt.tab:S.tab;return'<div class="nb"><span class="logo">'+ic('vault',0,20)+'</span><b>Origin Lab</b></div>'+[['v','Home','vault'],['s','Prompts','search'],['t','Theme','theme'],['d','Backup','data']].map(function(x){return'<button data-a="tab" data-id="'+x[0]+'" class="'+(at===x[0]?'on':'')+'" aria-label="'+x[1]+'">'+ic(x[2],0,22)+x[1]+'</button>'}).join('')}
+var NV=[['v','Home','vault',1,'Dashboard'],['a','Arcade','gamepad',0,'Arcade'],['s','Prompts','search',1,'All Prompts'],['c','Collections','folder',0,'Collections'],['f','Favorites','star',0,'Favorites'],['p','Templates','layers',1,'Templates'],['r','Recent','clock',0,'Recently Edited'],['u','Studio','wand',1,'Prompt Studio'],['g','Settings','sliders',1,'Settings']];
+function nav(){var at=S.pid&&S.rt?S.rt.tab:S.tab,nv=S.pid&&S.rt?S.rt.nv:S.nv;if(at==='s'&&nv)at=nv;if(at==='t'||at==='d')at='g';
+ return'<div class="nb"><span class="logo">'+ic('vault',0,20)+'</span><b>Origin Lab</b></div>'+NV.map(function(x){return'<button data-a="go" data-id="'+x[0]+'" class="'+(at===x[0]?'on':'')+(x[3]?'':' dm')+'" aria-label="'+x[4]+'">'+ic(x[2],0,22)+'<span class="sl">'+x[1]+'</span><span class="ll">'+x[4]+'</span></button>'}).join('')}
+function fire(a,id,f){var b=document.createElement('button');b.dataset.a=a;if(id)b.dataset.id=id;if(f)b.dataset.f=f;document.body.appendChild(b);b.click();b.remove()}
+function rcAdd(f,i){try{var l=JSON.parse(localStorage.getItem('olpv1_rc'))||[];l=l.filter(function(x){return x[1]!==i});l.unshift([f,i]);localStorage.setItem('olpv1_rc',JSON.stringify(l.slice(0,8)))}catch(e){}}
+function rcGet(){try{return JSON.parse(localStorage.getItem('olpv1_rc'))||[]}catch(e){return[]}}
+function mkP(ti,b,c){var g=tgt(),n={id:uid(),title:ti,body:b,desc:'',t:Date.now(),pin:0,tags:[],cat:c||'',h:[]};g.files.unshift(n);save();return[g,n]}
+function cmdOpen(){shut();var o=document.createElement('div'),it=[];o.className='mo';o.style.alignItems='flex-start';
+ o.innerHTML='<div class="ms" style="margin:8vh auto 0;max-width:560px;border-radius:20px;padding-bottom:12px"><input id="cmq" class="in" placeholder="Search prompts or type a command" autocomplete="off" style="margin-bottom:6px"><div id="cmr"></div></div>';
+ document.body.appendChild(o);var q=o.querySelector('#cmq'),R=o.querySelector('#cmr');
+ var AC2=[['Arcade','go','a'],['New prompt','qnew'],['Templates','go','p'],['Prompt Studio','go','u'],['All prompts','go','s'],['Favorites','go','f'],['Recently edited','go','r'],['Collections','go','c'],['Settings','go','g'],['Keyboard shortcuts','keys']];
+ function draw(){var v=q.value.trim().toLowerCase(),cm=[],ps;
+  AC2.forEach(function(x){if(!v||x[0].toLowerCase().indexOf(v)>-1)cm.push({t:x[0],s:'Command',a:x[1],id:x[2]})});
+  ps=(v?allP().filter(function(x){var p=x[1];return(p.title+' '+(p.desc||'')+' '+p.body+' '+(p.tags||[]).join(' ')).toLowerCase().indexOf(v)>-1}).slice(0,8):rcGet().map(function(r){var f=fo(r[0]);return f&&po(f,r[1])?[f,po(f,r[1])]:null}).filter(Boolean)).map(function(x){return{t:x[1].title||'Untitled prompt',s:(v?'':'Recent · ')+x[0].name,a:'op',id:x[1].id,f:x[0].id}});
+  it=v?ps.concat(cm):cm.concat(ps);
+  R.innerHTML=it.length?'<div class="lst">'+it.map(function(x,i){return'<button class="row" data-i="'+i+'" style="min-height:52px"><span class="rt"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></span></button>'}).join('')+'</div>':'<p class="m">No match.</p>'}
+ function run(i){var x=it[i];if(!x)return;o.remove();fire(x.a,x.id,x.f)}
+ q.addEventListener('input',draw);q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run(0)}});
+ o.onclick=function(e){if(e.target===o){o.remove();return}var b=e.target.closest('[data-i]');if(b)run(+b.dataset.i)};
+ draw();q.focus()}
+var KB=[['Ctrl/Cmd + K','Command palette (search + commands)'],['/','Open palette'],['N','New prompt'],['?','This list'],['Ctrl/Cmd + S','Save now'],['Esc','Close sheet or palette'],['Enter (in palette)','Open first result']];
+function kbHtml(){return'<div class="lst">'+KB.map(function(x){return'<div class="row" style="min-height:48px"><span class="rt"><b class="vt" style="font-size:.9rem">'+x[0]+'</b><small>'+x[1]+'</small></span></div>'}).join('')+'</div><p class="m">Letter keys work only when you are not typing in a field.</p>'}
+var TC=['Writing & Content','Business & Marketing','Coding & Development','Education','Productivity','Research & Analysis','Image Generation'];
+var TG=[[0,'Blog post outline','You are a content strategist.\nTopic: {{topic}}\nAudience: {{audience}}\nTone: {{tone:friendly/expert/witty}}\n\nOUTPUT FORMAT:\n- 5 headline options\n- Outline with H2/H3\n- Intro hook and CTA\n\nRULES:\n- No filler\n- Do not invent statistics'],
+[0,'Email rewrite','You are an editor.\nRewrite this email to be {{goal:shorter/warmer/more formal}}.\n\nEMAIL:\n{{email}}\n\nOUTPUT FORMAT: subject line and final email only.'],
+[1,'Product description','You are a copywriter.\nProduct: {{product}}\nKey benefits: {{benefits}}\nAudience: {{audience}}\n\nOUTPUT FORMAT:\n- 1 headline\n- 3 bullets\n- 50-word description\n\nRULES:\n- Benefits before features\n- No exaggerated claims'],
+[1,'Customer reply','You are a support lead.\nWrite a polite reply to this customer message.\n\nMESSAGE:\n{{message}}\n\nRULES:\n- Apologize once, then solve\n- Under {{words|120}} words\n- Offer one next step'],
+[2,'Debug helper','You are a senior {{language|Python}} engineer.\nFind the cause of this error.\n\nERROR:\n{{error}}\n\nCODE:\n{{code}}\n\nOUTPUT FORMAT:\n1. Cause\n2. Fix (code)\n3. How to prevent it'],
+[2,'Explain code','You are a patient teacher.\nExplain this code to a {{level:beginner/intermediate}} developer.\n\nCODE:\n{{code}}\n\nOUTPUT FORMAT: line-by-line notes, then a 3-line summary.'],
+[3,'Study plan','You are a study coach.\nCreate a {{days|7}}-day plan to learn {{subject}}.\nDaily time: {{minutes|45}} minutes.\n\nOUTPUT FORMAT: table of Day, Topic, Practice task.\n\nRULES:\n- Increase difficulty slowly\n- End with a self-test'],
+[3,'Quiz maker','You are a teacher.\nMake {{count|5}} multiple-choice questions on {{topic}}.\n\nOUTPUT FORMAT:\n- Question\n- 4 options\n- Correct answer and a 1-line reason\n\nRULES:\n- Only one correct answer'],
+[4,'Meeting notes','You are an assistant.\nTurn these notes into minutes.\n\nNOTES:\n{{notes}}\n\nOUTPUT FORMAT:\n- Decisions\n- Action items (owner, date)\n- Open questions'],
+[4,'Weekly planner','You are a planning assistant.\nMy goals: {{goals}}\nFree hours per day: {{hours|3}}\n\nOUTPUT FORMAT: Mon-Sun plan with top 3 tasks per day.\n\nRULES:\n- Keep one buffer slot daily'],
+[5,'Compare options','You are an analyst.\nCompare {{a}} and {{b}} for {{goal}}.\n\nOUTPUT FORMAT:\n- Table: criteria, A, B\n- Pros and cons\n- Recommendation with reason\n\nRULES:\n- State assumptions\n- Do not invent data'],
+[5,'Source summary','You are a research assistant.\nSummarize the text and list its key claims.\n\nTEXT:\n{{text}}\n\nOUTPUT FORMAT:\n- 5-line summary\n- Claims to verify\n- Missing context'],
+[6,'Product photo prompt','Professional photo of {{product}} on {{surface|marble table}}, {{lighting:soft window light/studio light/golden hour}}, shallow depth of field, 50mm lens, clean background, high detail, {{ratio|4:5}}'],
+[6,'Character art prompt','{{character}}, {{style:digital painting/anime/3D render}}, {{mood}} mood, detailed face, dramatic lighting, rich colors, full body, {{ratio|9:16}}']];
+function gallery(){var c=S.tc==null?-1:S.tc;
+ return'<p class="m" style="margin:0 0 8px">Original starter templates. Use one to edit it, or save it to your library.</p><div class="fc"><button data-a="tgcat" data-id="-1" class="'+(c<0?'on':'')+'">All</button>'+TC.map(function(x,i){return'<button data-a="tgcat" data-id="'+i+'" class="'+(c===i?'on':'')+'">'+esc(x)+'</button>'}).join('')+'</div><div class="lst">'
+ +TG.map(function(x,i){return x[0]===c||c<0?'<div class="row" style="flex-wrap:wrap;align-items:flex-start"><span class="rt"><b>'+esc(x[1])+'</b><small>'+esc(TC[x[0]])+'</small></span><div class="bar" style="margin:4px 0 0;width:100%"><button class="bt sm" data-a="tgp" data-id="'+i+'">Preview</button><button class="bt sm" data-a="tgu" data-id="'+i+'">Use</button><button class="bt sm" data-a="tgc" data-id="'+i+'">Copy</button><button class="bt sm" data-a="tgs" data-id="'+i+'">Save to Library</button></div></div>':''}).join('')+'</div>'}
+var ST=[['enh','Enhancer'],['ana','Analyzer'],['gen','Generator'],['fmt','Formatter'],['bld','Builder'],['dup','Duplicates']];
+var SF={gen:['Goal','Role (optional)','Audience (optional)','Tone (optional)'],bld:['Role','Task','Context','Output format','Rules','Example']};
+function sv(k){return(S.sv&&S.sv[k])||''}
+function studio(){var t=S.st||'enh',h='<div class="bn"><span><b>Local suggestions, not AI.</b> These tools follow fixed rules inside your phone. Nothing is sent anywhere.</span></div><div class="fc">'+ST.map(function(x){return'<button data-a="stl" data-id="'+x[0]+'" class="'+(t===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
+ if(t==='dup')return h+dupHtml();
+ if(SF[t])h+=SF[t].map(function(l,i){return'<label class="ml" for="sf'+i+'">'+l+'</label><input id="sf'+i+'" class="in" value="'+esc(sv('sf'+i))+'">'}).join('');
+ else h+='<textarea id="si" class="in" style="min-height:30vh;font-size:16px" placeholder="Paste a prompt here">\n'+esc(sv('si'))+'</textarea>';
+ h+='<div class="bar"><button class="bt p" data-a="sgo">Run</button></div>';
+ if(S.sout!=null)h+=t==='ana'?S.sout:'<h2>Result</h2><div class="fpv" style="max-height:none">'+esc(S.sout)+'</div><div class="bar" style="margin-top:10px"><button class="bt p" data-a="sc">'+ic('copy',0,18)+'Copy</button><button class="bt" data-a="ss">Save to Library</button></div>';
+ return h}
+function sRun(){var t=S.st||'enh',b=sv('si').trim(),o;
+ if(t==='enh'||t==='ana'||t==='fmt'){if(!b)return toast('Paste a prompt first')}
+ if(t==='enh')o=b.replace(/[ \t]+$/gm,'')+MS(b);
+ else if(t==='ana')o=anaHtml(b).replace(/<div class="bar"><button class="bt p" data-a="enh">.*?<\/div>/,'');
+ else if(t==='fmt')o=b.replace(/\r/g,'').replace(/[ \t]+$/gm,'').replace(/^[ \t]*[*•]\s+/gm,'- ').replace(/\n{3,}/g,'\n\n');
+ else if(t==='gen'){var g=sv('sf0').trim();if(!g)return toast('Enter a goal');o='ROLE: You are '+(sv('sf1').trim()||'an expert assistant')+'.\n\nTASK: '+g+'\n\n'+(sv('sf2').trim()?'AUDIENCE: '+sv('sf2').trim()+'\n\n':'')+'TONE: '+(sv('sf3').trim()||'clear and professional')+'\n\nOUTPUT FORMAT:\n- Short summary first\n- Then step-by-step details\n\nRULES:\n- Be specific, avoid vague words\n- Do not invent facts\n- Ask if something is unclear'}
+ else if(t==='bld'){var L=['ROLE','TASK','CONTEXT','OUTPUT FORMAT','RULES','EXAMPLE'],a=[];L.forEach(function(l,i){if(sv('sf'+i).trim())a.push(l+': '+sv('sf'+i).trim())});if(!a.length)return toast('Fill at least one field');o=a.join('\n\n')}
+ S.sout=o}
+function settings(){var u=UI();
+ return'<h2 style="margin-top:6px">Appearance</h2>'+theme()+'<h2>Accent color</h2><div class="bar"><input id="cac" type="color" value="'+(D.ca||TH[D.ac][2])+'" aria-label="Accent color" style="width:64px;height:44px;border:0;background:none;padding:0"><button class="bt" data-a="cacr">Reset to theme color</button></div>'
+ +'<h2>Editor</h2><label class="ml" for="efs">Text size</label><select id="efs" class="in">'+[14,15,16,18].map(function(n){return'<option value="'+n+'"'+((u.efs||15)===n?' selected':'')+'>'+n+' px</option>'}).join('')+'</select>'
+ +'<h2>Default layout</h2><div class="bar"><button class="bt'+(u.view==='grid'?' p':'')+'" data-a="setv" data-id="grid">Grid</button><button class="bt'+(u.view==='list'?' p':'')+'" data-a="setv" data-id="list">List</button></div><label class="ml" for="so">Default sorting</label><select id="so" class="in">'+[['rec','Recently edited'],['old','Oldest first'],['az','Title A to Z'],['za','Title Z to A'],['pin','Favorites first']].map(function(o){return'<option value="'+o[0]+'"'+(u.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'
+ +'<h2>Keyboard shortcuts</h2>'+kbHtml()+data()
+ +'<h2>Offline and app</h2><p class="m">After the first load the app works without internet. Your prompts live only on this phone (localStorage), so keep backups. To get an update, replace the files on GitHub and reopen the app.</p><h2>About</h2><p class="m"><b>Origin Lab Prompt Vault</b><br>Free, offline, no AI and no tracking. Prompt Studio tools are simple local rules.</p>'}
+function arcade(){
+ var label=AR.stage==='idle'?'Tap to start':AR.stage==='wait'?'Wait for green…':AR.stage==='ready'?'TAP NOW!':AR.stage==='early'?'Too soon! Tap to try again':'Your time: '+AR.score+' ms';
+ var cls=AR.stage==='wait'?'wait':AR.stage==='ready'?'ready':'';
+ var best=0;try{best=+(localStorage.getItem('ol_arcade_reaction_best')||0)}catch(e){}
+ return'<section class="hero"><div class="hh">Arcade</div><p class="m">Tiny offline games. No accounts, no ads, no internet required.</p></section><div class="labcard"><h2 style="margin-top:0">⚡ Reaction Test</h2><p class="m">Tap the pad to begin. Wait until it turns green, then tap as quickly as you can. Tapping early resets the round.</p><button class="reactpad '+cls+'" data-a="react">'+label+'</button><div class="sg"><div class="sc"><b>'+(AR.score||'—')+(AR.score?' ms':'')+'</b><small>Last reaction</small></div><div class="sc"><b>'+(best||'—')+(best?' ms':'')+'</b><small>Personal best</small></div></div><div class="bar"><button class="bt" data-a="reactreset">Reset round</button></div></div><h2>More games</h2><div class="labgrid"><div class="labtile"><b>🐍 Snake</b><small>Planned for Phase 2</small></div><div class="labtile"><b>🔢 2048</b><small>Planned for Phase 2</small></div><div class="labtile"><b>🧠 Memory Match</b><small>Planned for Phase 2</small></div><div class="labtile"><b>⭕ Tic-Tac-Toe</b><small>Planned for Phase 2</small></div></div>';
+}
+function reactTap(){
+ if(AR.stage==='idle'||AR.stage==='early'||AR.stage==='done'){clearTimeout(AR.timer);AR.stage='wait';AR.score=0;render();AR.timer=setTimeout(function(){AR.stage='ready';AR.started=Date.now();render()},1500+Math.floor(Math.random()*2500));return}
+ if(AR.stage==='wait'){clearTimeout(AR.timer);AR.stage='early';render();return}
+ if(AR.stage==='ready'){AR.score=Date.now()-AR.started;AR.stage='done';try{var b=+(localStorage.getItem('ol_arcade_reaction_best')||0);if(!b||AR.score<b){localStorage.setItem('ol_arcade_reaction_best',String(AR.score));toast('New personal best!')}}catch(e){}render()}
+}
+function reactReset(){clearTimeout(AR.timer);AR.stage='idle';AR.score=0;render()}
 function render(){
  try{
-  applyTheme();var ob=$('.tb'),sl=ob?ob.scrollLeft:0;
+  applyTheme();document.documentElement.style.setProperty('--efs',(UI().efs||15)+'px');var ob=$('.tb'),sl=ob?ob.scrollLeft:0;
   if(S.fid&&!fo(S.fid)){S.fid=null;S.pid=null}
   if(S.pid&&!po(fo(S.fid),S.pid))S.pid=null;
   var h=hdr();
-  if(S.tab==='s')h+=search();else if(S.tab==='t')h+=theme();else if(S.tab==='d')h+=data();
+  if(S.tab==='a')h+=arcade();else if(S.tab==='s')h+=search();else if(S.tab==='t')h+=theme();else if(S.tab==='d')h+=data();else if(S.tab==='p')h+=gallery();else if(S.tab==='u')h+=studio();else if(S.tab==='g')h+=settings();else if(S.tab==='c'&&!S.fid&&!S.pid)h+=vault(1);
   else if(S.pid)h+=editor();else if(S.fid)h+=version();else h+=dash();
   var k=S.tab+'|'+S.fid+'|'+S.pid,chg=k!==LK;$('#app').className='w'+(chg?' an':'');LK=k;
   $('#app').innerHTML=h;$('#nv').innerHTML=nav();
@@ -569,7 +653,9 @@ function del(fn,m){U=JSON.stringify(D);fn();save();toast(m,1)}
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-a]');if(!t)return;
  var a=t.dataset.a,id=t.dataset.id,f=S.fid?fo(S.fid):null,p=f&&S.pid?po(f,S.pid):null;
- if(a==='tab'){if(S.pid){flush();S.rt=null;dropEd()}S.tab=id;S.fid=null;S.pid=null;S.nf=0}
+ if(a==='react'){reactTap();return}
+ else if(a==='reactreset'){reactReset();return}
+ else if(a==='tab'){if(S.pid){flush();S.rt=null;dropEd()}S.tab=id;S.fid=null;S.pid=null;S.nf=0}
  else if(a==='home'){S.fid=null;S.pid=null}
  else if(a==='of'){S.fid=id}
  else if(a==='op'){openEd(t.dataset.f,id)}
@@ -593,6 +679,20 @@ document.addEventListener('click',function(e){
  else if(a==='qd'){var qf2=fo(t.dataset.f),qp2=po(qf2,id);if(qp2){qf2.files.unshift({id:uid(),title:qp2.title+' (copy)',body:qp2.body,desc:qp2.desc||'',t:Date.now(),pin:0,tags:(qp2.tags||[]).slice(),cat:qp2.cat||'',h:[]});save();toast('Duplicated')}}
  else if(a==='qp'){var qf3=fo(t.dataset.f),qp3=po(qf3,id);if(qp3){qp3.pin=qp3.pin?0:1;save();toast(qp3.pin?'Added to favorites':'Removed from favorites')}}
  else if(a==='qx'){var qf4=fo(t.dataset.f);del(function(){qf4.files=qf4.files.filter(function(x){return x.id!==id})},'Prompt deleted')}
+ else if(a==='go'){if(S.pid){flush();S.rt=null;dropEd()}S.nv='';S.fid=null;S.pid=null;S.nf=0;S.tab=id;if(id==='f'){S.tab='s';S.nv='f';S.fav=true}else if(id==='r'){S.tab='s';S.nv='r';S.fav=false;S.q='';setUI('sort','rec')}else if(id==='s'){S.fav=false;S.q='';S.tag='';S.cat=''}}
+ else if(a==='cmd'){cmdOpen();return}
+ else if(a==='keys'){sheet('Keyboard shortcuts',kbHtml());return}
+ else if(a==='stl'){S.st=id;S.sout=null;for(var sk=0;sk<6;sk++)if(S.sv)delete S.sv['sf'+sk]}
+ else if(a==='sgo'){sRun()}
+ else if(a==='sc'){copyText(S.sout||'');return}
+ else if(a==='ss'){mkP('Studio result',S.sout||'','');toast('Saved to Library');return}
+ else if(a==='tgcat'){S.tc=+id}
+ else if(a==='tgp'){var tq=TG[+id];sheet(esc(tq[1]),'<div class="fpv" style="max-height:50vh">'+hlHtml(tq[2]).replace(/\u200b$/,'')+'</div><div class="bar" style="margin-top:10px"><button class="bt p" data-a="tgu" data-id="'+id+'">Use</button><button class="bt" data-a="tgs" data-id="'+id+'">Save to Library</button></div>');return}
+ else if(a==='tgu'){shut();var tu=TG[+id],ru=mkP(tu[1],tu[2],TC[tu[0]].split(' ')[0]);openEd(ru[0].id,ru[1].id,0)}
+ else if(a==='tgs'){shut();var ts=TG[+id];mkP(ts[1],ts[2],TC[ts[0]].split(' ')[0]);toast('Saved to Library');return}
+ else if(a==='tgc'){var tc=TG[+id];fillAsk(tc[2],copyText);return}
+ else if(a==='setv'){setUI('view',id)}
+ else if(a==='cacr'){D.ca='';save()}
  else if(a==='fill'){if(!vars(p.body).length){toast('No {{variables}} yet. Tap {{ }} Variable to add one.');return}fillAsk(p.body,copyText,p.id);return}
  else if(a==='insv'){var ta=$('#pb');if(!ta)return;var s0=ta.selectionStart,e0=ta.selectionEnd,sl=ta.value.slice(s0,e0);ta.value=ta.value.slice(0,s0)+'{{'+sl+'}}'+ta.value.slice(e0);var cp=sl?s0+sl.length+4:s0+2;ta.focus();ta.setSelectionRange(cp,cp);hsnap(p);p.body=ta.value;edInput();return}
  else if(a==='tga'){var tv=id!==undefined?id:($('#tgi').value||'');addTag(tv);if(id===undefined)$('#tgi').value='';return}
@@ -634,14 +734,22 @@ document.addEventListener('input',function(e){
  else if(i==='pd'){var p3=po(f,S.pid);p3.desc=e.target.value;p3.t=Date.now();sched()}
  else if(i==='pcn'){var p4=po(f,S.pid);p4.cat=e.target.value.trim();p4.t=Date.now();sched()}
  else if(i==='tgi'){var tv2=e.target.value;if(tv2.indexOf(',')>-1){tv2.split(',').forEach(function(z){addTag(z)});e.target.value=''}}
+ else if(i==='si'||/^sf\d$/.test(i)){S.sv=S.sv||{};S.sv[i]=e.target.value}
+ else if(i==='cac'){D.ca=e.target.value;applyTheme();sched()}
  else if(i==='fn'){f.name=e.target.value;sched()}});
 $('#up').addEventListener('change',function(e){
  var f=tgt();
  var fs=Array.prototype.slice.call(e.target.files),left=fs.length;
  fs.forEach(function(x){var r=new FileReader();r.onload=function(){f.files.unshift({id:uid(),title:x.name.replace(/\.(txt|md)$/i,''),body:String(r.result),t:Date.now(),pin:0});if(--left===0){save();render();toast('Uploaded')}};r.onerror=function(){if(--left===0){save();render()}};r.readAsText(x)});
  e.target.value=''});
-document.addEventListener('change',function(e){if(e.target.id==='so'){setUI('sort',e.target.value);render()}});
+document.addEventListener('change',function(e){if(e.target.id==='so'){setUI('sort',e.target.value);render()}else if(e.target.id==='efs'){setUI('efs',+e.target.value);render()}});
 $('#rf').addEventListener('change',function(e){var x=e.target.files[0];if(!x)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!(d.f||d.folders))throw 0;d=norm(d);U=JSON.stringify(D);if(S.rm==='m'){d.f.forEach(function(nf){var ef=fo(nf.id);if(!ef){D.f.push(nf);return}nf.files.forEach(function(q){if(!po(ef,q.id))ef.files.push(q)})})}else D=d;save();render();toast(S.rm==='m'?'Merged':'Restored',1)}catch(er){toast('Not a valid backup file')}};r.readAsText(x);e.target.value=''});
+document.addEventListener('keydown',function(e){var tg=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(tg&&tg.tagName||''),k=(e.key||'').toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&k==='k'){e.preventDefault();cmdOpen();return}
+ if((e.ctrlKey||e.metaKey)&&k==='s'){e.preventDefault();flush();toast('Saved');return}
+ if(k==='escape'){shut();return}
+ if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(k==='/'){e.preventDefault();cmdOpen()}else if(k==='n')fire('qnew');else if(k==='?')fire('keys')});
 window.addEventListener('popstate',function(){if(S.pid){shut();closeEd();render()}});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
 window.addEventListener('pagehide',flush);
