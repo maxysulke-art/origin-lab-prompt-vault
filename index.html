@@ -323,6 +323,16 @@ nav button .sl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space
 /* Phase 3 playground and toolbox */
 .labpage{display:grid;gap:12px;margin:8px 0 22px}.labpanel{background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:14px;box-shadow:var(--shb)}.labpanel h3{font-size:1rem;margin:0 0 5px}.labpanel p{margin:0 0 12px}.labpanel textarea.in{min-height:130px;font-family:var(--mono);font-size:.88rem;line-height:1.5}.labpanel .in{margin-bottom:8px}.labfields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.labfields label{font-size:.78rem;color:var(--mut)}.labfields input{margin-top:4px}.gradpreview{height:116px;border:1px solid var(--ln);border-radius:14px;margin:10px 0}.toolout{background:var(--s2)!important;min-height:150px!important}.labtile{cursor:pointer}.labtile:focus-visible,.gamecard:focus-visible,.bt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
+
+/* Phase 4: Trophy Room and Easter Eggs */
+.trophyhero{padding:18px;border:1px solid var(--ln);border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 18%,var(--s1)),var(--s1));margin:8px 0 16px}
+.trophyhero .big{font-size:2.5rem;line-height:1.2}.trophyhero h2{margin:5px 0}.trophygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 20px}
+.ach{border:1px solid var(--ln);border-radius:16px;background:var(--s1);padding:12px;min-height:128px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.ach.locked{opacity:.62;filter:saturate(.35)}.ach .medal{font-size:1.8rem}.ach b{font-size:.9rem}.ach small{color:var(--mut);line-height:1.35}.ach .earned{font-size:.68rem;color:var(--ac);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.achbar{height:5px;background:var(--s2);border-radius:9px;overflow:hidden;margin-top:auto}.achbar i{display:block;height:100%;background:var(--ac);border-radius:9px}
+.eggpanel{border:1px dashed var(--ac);border-radius:18px;padding:15px;background:color-mix(in srgb,var(--ac) 7%,var(--s1));margin:12px 0}.eggbtn{width:100%;min-height:56px;border:1px solid var(--ln);border-radius:14px;background:var(--s2);color:var(--fg);font-weight:800;font-size:1rem}.eggbtn:active{transform:scale(.985)}.eggsecret{padding:12px;border-radius:14px;background:var(--s1);margin-top:10px;text-align:center}.eggsecret .spark{font-size:2.3rem;animation:sparkle 1.8s ease-in-out infinite alternate}@keyframes sparkle{from{transform:rotate(-8deg) scale(.95)}to{transform:rotate(8deg) scale(1.08)}}
+@media(min-width:540px){.trophygrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -501,7 +511,7 @@ function theme(){
  return'<p class="m" style="margin:0 0 4px">Each style changes colors, shapes and where the navigation icons sit.</p><h2 style="margin-top:14px">Dark themes</h2><div class="thg">'+cards(false)+'</div><h2>Light themes</h2><div class="thg">'+cards(true)+'</div><h2>Home screen</h2><button class="tg'+(D.hp?'':' on')+'" data-a="hp" role="switch" aria-checked="'+(D.hp?'false':'true')+'"><span class="rt"><b>Show Favorites</b><small class="m">Favorite prompts at the top of Home</small></span><i></i></button><button class="tg'+(D.hr?'':' on')+'" data-a="hr" role="switch" aria-checked="'+(D.hr?'false':'true')+'"><span class="rt"><b>Show Recently edited</b><small class="m">Your latest three prompts</small></span><i></i></button><h2>Display</h2><button class="tg'+(D.oled?' on':'')+'" data-a="oled" role="switch" aria-checked="'+(D.oled?'true':'false')+'"><span class="rt"><b>Pure black</b><small class="m">Deeper background on dark themes, saves battery on OLED screens</small></span><i></i></button>'}
 function data(){
  return'<h2 style="margin-top:6px">Backup</h2><p class="m" style="margin:0 0 6px">Last backup: '+(LB()?ago(LB()):'never')+'</p><p class="m" style="margin:0 0 10px">Back up puts all your prompts in the box and copies them. Paste a saved backup into the box and tap Restore to bring it back.</p><textarea id="bx" class="in" style="min-height:140px" aria-label="Backup data"></textarea><div class="bar"><button class="bt p" data-a="bk">'+ic('copy',0,18)+'Back up</button><button class="bt" data-a="dl">'+ic('dl',0,18)+'Download file</button><button class="bt d" data-a="rs">Restore</button></div><h2>Files</h2><div class="bar"><button class="bt" data-a="rfm" data-m="r">Restore file</button><button class="bt" data-a="rfm" data-m="m">Merge file</button></div><h2>Tools</h2><div class="bar"><button class="bt" data-a="dfs">Find duplicates</button></div>'}
-var NV=[['v','Home','vault',1,'Dashboard'],['a','Arcade','gamepad',0,'Arcade'],['s','Prompts','search',1,'All Prompts'],['c','Collections','folder',0,'Collections'],['f','Favorites','star',0,'Favorites'],['p','Templates','layers',1,'Templates'],['r','Recent','clock',0,'Recently Edited'],['u','Studio','wand',1,'Prompt Studio'],['g','Settings','sliders',1,'Settings']];
+var NV=[['v','Home','vault',1,'Dashboard'],['a','Arcade','gamepad',0,'Arcade'],['s','Prompts','search',1,'All Prompts'],['c','Collections','folder',0,'Collections'],['f','Favorites','star',0,'Favorites'],['p','Templates','layers',1,'Templates'],['r','Recent','clock',0,'Recently Edited'],['u','Studio','wand',1,'Prompt Studio'],['g','Settings','sliders',1,'Settings'],['z','Trophies','award',0,'Trophy Room']];
 function nav(){var at=S.pid&&S.rt?S.rt.tab:S.tab,nv=S.pid&&S.rt?S.rt.nv:S.nv;if(at==='s'&&nv)at=nv;if(at==='t'||at==='d')at='g';
  return'<div class="nb"><span class="logo">'+ic('vault',0,20)+'</span><b>Origin Lab</b></div>'+NV.map(function(x){return'<button data-a="go" data-id="'+x[0]+'" class="'+(at===x[0]?'on':'')+(x[3]?'':' dm')+'" aria-label="'+x[4]+'">'+ic(x[2],0,22)+'<span class="sl">'+x[1]+'</span><span class="ll">'+x[4]+'</span></button>'}).join('')}
 function fire(a,id,f){var b=document.createElement('button');b.dataset.a=a;if(id)b.dataset.id=id;if(f)b.dataset.f=f;document.body.appendChild(b);b.click();b.remove()}
@@ -590,7 +600,7 @@ function gameHead(name,desc){return'<div class="gtop"><button class="ib" data-a=
 function g2048Add(){var a=G.board.a,free=[];a.forEach(function(v,i){if(!v)free.push(i)});if(free.length)a[free[Math.floor(Math.random()*free.length)]]=Math.random()<.9?2:4}
 function g2048Move(dir){var b=G.board;if(!b||b.over)return;var old=b.a.slice(),a=b.a.slice(),gain=0;
  for(var line=0;line<4;line++){var ids=[];for(var n=0;n<4;n++){var r=dir==='up'?n:dir==='down'?3-n:line,c=dir==='left'?n:dir==='right'?3-n:line;ids.push(r*4+c)}var vals=ids.map(function(i){return a[i]}).filter(Boolean),out=[];for(var j=0;j<vals.length;j++){if(vals[j]===vals[j+1]){out.push(vals[j]*2);gain+=vals[j]*2;j++}else out.push(vals[j])}while(out.length<4)out.push(0);ids.forEach(function(i,j){a[i]=out[j]})}
- if(a.every(function(v,i){return v===old[i]}))return;b.a=a;b.score+=gain;g2048Add();var won=a.some(function(v){return v>=2048});var moves=false;for(var i=0;i<16;i++){if(!a[i]||(i%4<3&&a[i]===a[i+1])||(i<12&&a[i]===a[i+4]))moves=true}if(won)gAward('2048',b.score);if(!moves){b.over=true;gAward('2048',b.score)}render()}
+ if(a.every(function(v,i){return v===old[i]}))return;b.a=a;b.score+=gain;g2048Add();var won=a.some(function(v){return v>=2048});var moves=false;for(var i=0;i<16;i++){if(!a[i]||(i%4<3&&a[i]===a[i+1])||(i<12&&a[i]===a[i+4]))moves=true}if(won){gAward('2048',b.score);try{localStorage.setItem('originlab_2048_win','1')}catch(e){}}if(!moves){b.over=true;gAward('2048',b.score)}render()}
 function g2048Html(){var b=G.board;return'<div class="gstats"><div class="gstat"><b>'+b.score+'</b><small>Score</small></div><div class="gstat"><b>'+gBest('2048')+'</b><small>Best score</small></div></div><div class="board2048" id="board2048">'+b.a.map(function(v){return'<div class="tile2048" data-v="'+v+'">'+(v||'')+'</div>'}).join('')+'</div><div class="gmsg">'+(b.over?'Game over — restart to play again.':'Swipe or press ← ↑ → ↓')+'</div><div class="bar" style="justify-content:center"><button class="bt" data-a="g2048" data-id="left">←</button><button class="bt" data-a="g2048" data-id="up">↑</button><button class="bt" data-a="g2048" data-id="down">↓</button><button class="bt" data-a="g2048" data-id="right">→</button></div>'}
 function snakeDir(d){var s=G.snake;if(!s||s.over)return;var v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[d];if(v&&!(v[0]===-s.dir[0]&&v[1]===-s.dir[1]))s.next=v}
 function snakeTick(){var s=G.snake;if(!s||s.over)return;s.dir=s.next.slice();var head=[s.body[0][0]+s.dir[0],s.body[0][1]+s.dir[1]],eat=head[0]===s.food[0]&&head[1]===s.food[1];if(head[0]<0||head[0]>=16||head[1]<0||head[1]>=16||s.body.slice(0,eat?s.body.length:s.body.length-1).some(function(p){return p[0]===head[0]&&p[1]===head[1]})){s.over=true;clearInterval(G.loop);G.loop=null;gAward('snake',s.score);render();return}s.body.unshift(head);if(eat){s.score++;var free=[];for(var y=0;y<16;y++)for(var x=0;x<16;x++)if(!s.body.some(function(p){return p[0]===x&&p[1]===y}))free.push([x,y]);s.food=free.length?free[Math.floor(Math.random()*free.length)]:[-1,-1]}else s.body.pop();render()}
@@ -621,13 +631,40 @@ function gradientUpdate(){var a=$('#gradA'),b=$('#gradB'),g=$('#gradAngle');if(!
 function toolRun(){var i=$('#toolIn'),o=$('#toolOut'),sel=$('#toolOp');if(!i||!o||!sel)return;var v=i.value,r='';try{switch(sel.value){case'upper':r=v.toUpperCase();break;case'lower':r=v.toLowerCase();break;case'title':r=v.toLowerCase().replace(/(^|[\s\-])([a-z])/g,function(_,a,b){return a+b.toUpperCase()});break;case'sentence':r=v.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g,function(_,a,b){return a+b.toUpperCase()});break;case'reverse':r=Array.from(v).reverse().join('');break;case'trim':r=v.split(/\s+/).filter(Boolean).join(' ');break;case'lines':r=v.split(/\r?\n/).filter(function(x){return x.trim()}).join('\n');break;case'jsonPretty':r=JSON.stringify(JSON.parse(v),null,2);break;case'jsonMin':r=JSON.stringify(JSON.parse(v));break;case'urlEnc':r=encodeURIComponent(v);break;case'urlDec':r=decodeURIComponent(v);break;case'b64Enc':r=btoa(unescape(encodeURIComponent(v)));break;case'b64Dec':r=decodeURIComponent(escape(atob(v.trim())));break;default:r=v}o.value=r;toast('Tool completed')}catch(e){o.value='Error: '+(e&&e.message||'Invalid input');toast('Could not process input')}}
 function toolCount(){var i=$('#toolIn'),c=$('#toolcount');if(i&&c)c.textContent=i.value.length+' characters · '+(i.value.trim()?(i.value.trim().match(/\S+/g)||[]).length:0)+' words'}
 
+function trophyState(){try{return JSON.parse(localStorage.getItem('originlab_trophies_v1'))||{eggTaps:0,eggUnlocked:false}}catch(e){return{eggTaps:0,eggUnlocked:false}}}
+function trophySave(v){try{localStorage.setItem('originlab_trophies_v1',JSON.stringify(v))}catch(e){}}
+function trophyItems(){
+ var total=allP().length,favs=allP().filter(function(x){return !!x[1].pin}).length;
+ var items=[
+  ['first','🌱','First Seed','Create your first prompt.',total>=1,Math.min(total,1),1],
+  ['collector','📚','Prompt Collector','Keep 10 prompts in your library.',total>=10,Math.min(total,10),10],
+  ['curator','⭐','Curator','Favorite 5 prompts.',favs>=5,Math.min(favs,5),5],
+  ['reaction','⚡','Quick Reflexes','Set a reaction-test personal best.',gBest('reaction')>0,gBest('reaction')?1:0,1],
+  ['snake','🐍','Snake Charmer','Score at least 5 in Snake.',gBest('snake')>=5,Math.min(gBest('snake'),5),5],
+  ['2048','🔢','Tile Tactician','Reach a 2048 tile.',(function(){try{return localStorage.getItem('originlab_2048_win')==='1'}catch(e){return false}})(),0,1],
+  ['memory','🧠','Memory Master','Finish a Memory Match game.',gBest('memory')>0,gBest('memory')?1:0,1],
+  ['ttt','⭕','Three in a Row','Win a Tic-Tac-Toe match.',gBest('ttt_X')+gBest('ttt_O')>0,Math.min(gBest('ttt_X')+gBest('ttt_O'),1),1],
+  ['egg','✨','Curiosity Spark','Discover the hidden Easter egg.',trophyState().eggUnlocked?true:false, trophyState().eggUnlocked?1:0,1]
+ ];return items;
+}
+function trophyRoom(){
+ var it=trophyItems(),un=it.filter(function(x){return x[4]}).length,st=trophyState();
+ var h='<section class="trophyhero"><div class="big">🏆</div><h2>Trophy Room</h2><p class="m">Your milestones, collected locally. No account, no uploads.</p><div class="gstats"><div class="gstat"><b>'+un+' / '+it.length+'</b><small>Achievements</small></div><div class="gstat"><b>'+Math.round(un/it.length*100)+'%</b><small>Completion</small></div></div></section><h2>Achievements</h2><div class="trophygrid">';
+ it.forEach(function(x){var pct=x[6]?Math.round(x[5]/x[6]*100):0;h+='<article class="ach '+(x[4]?'':'locked')+'"><span class="medal">'+(x[4]?x[1]:'🔒')+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small>'+(x[4]?'<span class="earned">Unlocked</span>':'<div class="achbar"><i style="width:'+pct+'%"></i></div><small>'+x[5]+' / '+x[6]+'</small>')+'</article>'});
+ h+='</div><h2>Hidden corner</h2><section class="eggpanel"><p class="m">A little secret is tucked away here. Keep tapping the button and see what happens.</p><button class="eggbtn" data-a="eggtap">✨ Tap for a surprise · '+Math.min(st.eggTaps,7)+'/7</button>';
+ if(st.eggUnlocked)h+='<div class="eggsecret"><div class="spark">🌟</div><b>You found the Origin Spark!</b><p class="m">Curiosity is a feature. Keep exploring.</p></div>';
+ else h+='<p class="m" style="margin:9px 0 0">Hint: seven taps unlock the secret.</p>';
+ h+='</section><p class="m">Achievements refresh when you open this page. Your Prompt Vault data remains untouched.</p>';return h;
+}
+function eggTap(){var st=trophyState();st.eggTaps=Math.min(7,(st.eggTaps||0)+1);if(st.eggTaps>=7)st.eggUnlocked=true;trophySave(st);if(st.eggUnlocked)toast('Secret found — Origin Spark unlocked!');else toast((7-st.eggTaps)+' more taps to uncover the secret');render()}
+
 function render(){
  try{
   applyTheme();document.documentElement.style.setProperty('--efs',(UI().efs||15)+'px');var ob=$('.tb'),sl=ob?ob.scrollLeft:0;
   if(S.fid&&!fo(S.fid)){S.fid=null;S.pid=null}
   if(S.pid&&!po(fo(S.fid),S.pid))S.pid=null;
   var h=hdr();
-  if(S.tab==='a')h+=arcade();else if(S.tab==='x')h+=playground();else if(S.tab==='y')h+=toolbox();else if(S.tab==='s')h+=search();else if(S.tab==='t')h+=theme();else if(S.tab==='d')h+=data();else if(S.tab==='p')h+=gallery();else if(S.tab==='u')h+=studio();else if(S.tab==='g')h+=settings();else if(S.tab==='c'&&!S.fid&&!S.pid)h+=vault(1);
+  if(S.tab==='a')h+=arcade();else if(S.tab==='x')h+=playground();else if(S.tab==='y')h+=toolbox();else if(S.tab==='z')h+=trophyRoom();else if(S.tab==='s')h+=search();else if(S.tab==='t')h+=theme();else if(S.tab==='d')h+=data();else if(S.tab==='p')h+=gallery();else if(S.tab==='u')h+=studio();else if(S.tab==='g')h+=settings();else if(S.tab==='c'&&!S.fid&&!S.pid)h+=vault(1);
   else if(S.pid)h+=editor();else if(S.fid)h+=version();else h+=dash();
   var k=S.tab+'|'+S.fid+'|'+S.pid,chg=k!==LK;$('#app').className='w'+(chg?' an':'');LK=k;
   $('#app').innerHTML=h;$('#nv').innerHTML=nav();
@@ -717,7 +754,8 @@ function del(fn,m){U=JSON.stringify(D);fn();save();toast(m,1)}
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-a]');if(!t)return;
  var a=t.dataset.a,id=t.dataset.id,f=S.fid?fo(S.fid):null,p=f&&S.pid?po(f,S.pid):null;
- if(a==='gradcopy'){copyText($('#gradCss')?$('#gradCss').value:'');return}
+ if(a==='eggtap'){eggTap();return}
+ else if(a==='gradcopy'){copyText($('#gradCss')?$('#gradCss').value:'');return}
  else if(a==='toolrun'){toolRun();return}
  else if(a==='toolclear'){if($('#toolIn'))$('#toolIn').value='';if($('#toolOut'))$('#toolOut').value='';toolCount();return}
  else if(a==='toolcopy'){copyText($('#toolOut')?$('#toolOut').value:'');return}
