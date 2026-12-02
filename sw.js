@@ -1,6 +1,6 @@
-/* Origin Lab offline cache — v14. Update app assets without deleting unrelated site caches. */
-var C='origin-lab-v14';
-var CORE=['./','index.html','manifest.json'];
+/* Origin Lab offline cache — v15. Update app assets without deleting unrelated site caches. */
+var C='origin-lab-v15';
+var CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){
  e.waitUntil(caches.open(C).then(function(cache){
   return Promise.all(CORE.map(function(url){return cache.add(url).catch(function(){return null})}));
@@ -8,7 +8,7 @@ self.addEventListener('install',function(e){
 });
 self.addEventListener('activate',function(e){
  e.waitUntil(caches.keys().then(function(keys){
-  return Promise.all(keys.filter(function(key){return /^(olpv-v|origin-lab-v)/.test(key)&&key!==C}).map(function(key){return caches.delete(key)}));
+  return Promise.all(keys.filter(function(key){return /^(olpv-v\d+|origin-lab-v\d+)$/.test(key)&&key!==C}).map(function(key){return caches.delete(key)}));
  }).then(function(){return self.clients.claim()}));
 });
 self.addEventListener('fetch',function(e){
