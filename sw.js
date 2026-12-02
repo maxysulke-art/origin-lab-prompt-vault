@@ -1,5 +1,5 @@
 /* Origin Lab offline cache — versioned so app updates replace stale assets. */
-var C='origin-lab-v10';
+var C='origin-lab-v11';
 var CORE=['./','index.html','manifest.json'];
 self.addEventListener('install',function(e){
  e.waitUntil(caches.open(C).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}));

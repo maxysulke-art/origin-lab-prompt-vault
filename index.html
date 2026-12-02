@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Origin Lab — Prompt Vault & Arcade</title>
+<title>Origin Lab — Prompt Vault, Arcade & Tools</title>
 <meta name="description" content="An offline-first creative workspace for prompts, experiments and quick games.">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
@@ -319,6 +319,10 @@ nav button .sl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space
 .gmsg{text-align:center;min-height:26px;color:var(--mut);margin:8px 0}
 @media(min-width:520px){.gamegrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+
+/* Phase 3 playground and toolbox */
+.labpage{display:grid;gap:12px;margin:8px 0 22px}.labpanel{background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:14px;box-shadow:var(--shb)}.labpanel h3{font-size:1rem;margin:0 0 5px}.labpanel p{margin:0 0 12px}.labpanel textarea.in{min-height:130px;font-family:var(--mono);font-size:.88rem;line-height:1.5}.labpanel .in{margin-bottom:8px}.labfields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.labfields label{font-size:.78rem;color:var(--mut)}.labfields input{margin-top:4px}.gradpreview{height:116px;border:1px solid var(--ln);border-radius:14px;margin:10px 0}.toolout{background:var(--s2)!important;min-height:150px!important}.labtile{cursor:pointer}.labtile:focus-visible,.gamecard:focus-visible,.bt:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -424,7 +428,7 @@ function save(){try{var next=JSON.stringify(D),prev=localStorage.getItem(K);if(p
 function toast(m,u){var e=$('#t');e.innerHTML='<span>'+esc(m)+'</span>'+(u?'<button data-a="undo">Undo</button>':'');e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},u?5000:1800)}
 function tgt(){var f=fo(S.fid)||D.f[0];if(!f){f={id:uid(),name:'My Prompts',files:[]};D.f.push(f)}return f}
 function dash(){var a=allP(),n=a.length,up=a.filter(function(x){return(x[1].t||0)>Date.now()-6048e5}).length,pn=a.filter(function(x){return x[1].pin}).length,st=[['Prompts',n],['Collections',D.f.length],['Favorites',pn],['Updated, 7 days',up]];
- return'<section class="hero"><div class="hh">Your prompt library, reimagined.</div><p class="m">Everything you create, organize and reuse — all in one workspace.</p><div class="bar"><button class="bt p" data-a="qnew">'+ic('plus',0,18)+'New prompt</button><button class="bt" data-a="tpls">'+ic('layers',0,18)+'Templates</button><button class="bt" data-a="up">'+ic('up',0,18)+'Import</button></div></section><section class="labcard"><div class="hd" style="margin:0 0 8px"><h2 style="margin:0">Origin Lab</h2><span class="m">Your creative playground</span></div><div class="labgrid"><button class="labtile" data-a="go" data-id="a"><b>🎮 Arcade</b><small>Quick games & personal bests</small></button><div class="labtile"><b>🧪 Playground</b><small>Experiments — coming soon</small></div><div class="labtile"><b>🧰 Toolbox</b><small>Handy utilities — coming soon</small></div><div class="labtile"><b>🏆 Trophy Room</b><small>Your milestones — coming soon</small></div></div></section><div class="sg">'+st.map(function(x){return'<div class="sc"><b>'+x[1]+'</b><small>'+x[0]+'</small></div>'}).join('')+'</div>'+(n?'':'<div class="e"><div class="eb">'+ic('doc',0,26)+'</div><b>Your library is empty</b><br>Create your first prompt, or start from a template.</div>')+vault()}
+ return'<section class="hero"><div class="hh">Your prompt library, reimagined.</div><p class="m">Everything you create, organize and reuse — all in one workspace.</p><div class="bar"><button class="bt p" data-a="qnew">'+ic('plus',0,18)+'New prompt</button><button class="bt" data-a="tpls">'+ic('layers',0,18)+'Templates</button><button class="bt" data-a="up">'+ic('up',0,18)+'Import</button></div></section><section class="labcard"><div class="hd" style="margin:0 0 8px"><h2 style="margin:0">Origin Lab</h2><span class="m">Your creative playground</span></div><div class="labgrid"><button class="labtile" data-a="go" data-id="a"><b>🎮 Arcade</b><small>Quick games & personal bests</small></button><button class="labtile" data-a="go" data-id="x"><b>🧪 Playground</b><small>Scratchpad & gradient experiments</small></button><button class="labtile" data-a="go" data-id="y"><b>🧰 Toolbox</b><small>Text, JSON, URL & Base64 utilities</small></button><div class="labtile"><b>🏆 Trophy Room</b><small>Milestones — Phase 4</small></div></div></section><div class="sg">'+st.map(function(x){return'<div class="sc"><b>'+x[1]+'</b><small>'+x[0]+'</small></div>'}).join('')+'</div>'+(n?'':'<div class="e"><div class="eb">'+ic('doc',0,26)+'</div><b>Your library is empty</b><br>Create your first prompt, or start from a template.</div>')+vault()}
 function cnt(n){return n+(n===1?' prompt':' prompts')}
 function ago(t){if(!t)return'';var m=Math.round((Date.now()-t)/6e4);if(m<1)return'just now';if(m<60)return m+'m ago';var h=Math.round(m/60);if(h<24)return h+'h ago';var d=Math.round(h/24);return d<30?d+'d ago':new Date(t).toLocaleDateString()}
 function allP(){var a=[];D.f.forEach(function(f){f.files.forEach(function(p){a.push([f,p])})});return a}
@@ -507,7 +511,7 @@ function mkP(ti,b,c){var g=tgt(),n={id:uid(),title:ti,body:b,desc:'',t:Date.now(
 function cmdOpen(){shut();var o=document.createElement('div'),it=[];o.className='mo';o.style.alignItems='flex-start';
  o.innerHTML='<div class="ms" style="margin:8vh auto 0;max-width:560px;border-radius:20px;padding-bottom:12px"><input id="cmq" class="in" placeholder="Search prompts or type a command" autocomplete="off" style="margin-bottom:6px"><div id="cmr"></div></div>';
  document.body.appendChild(o);var q=o.querySelector('#cmq'),R=o.querySelector('#cmr');
- var AC2=[['Arcade','go','a'],['New prompt','qnew'],['Templates','go','p'],['Prompt Studio','go','u'],['All prompts','go','s'],['Favorites','go','f'],['Recently edited','go','r'],['Collections','go','c'],['Settings','go','g'],['Keyboard shortcuts','keys']];
+ var AC2=[['Arcade','go','a'],['Playground','go','x'],['Toolbox','go','y'],['New prompt','qnew'],['Templates','go','p'],['Prompt Studio','go','u'],['All prompts','go','s'],['Favorites','go','f'],['Recently edited','go','r'],['Collections','go','c'],['Settings','go','g'],['Keyboard shortcuts','keys']];
  function draw(){var v=q.value.trim().toLowerCase(),cm=[],ps;
   AC2.forEach(function(x){if(!v||x[0].toLowerCase().indexOf(v)>-1)cm.push({t:x[0],s:'Command',a:x[1],id:x[2]})});
   ps=(v?allP().filter(function(x){var p=x[1];return(p.title+' '+(p.desc||'')+' '+p.body+' '+(p.tags||[]).join(' ')).toLowerCase().indexOf(v)>-1}).slice(0,8):rcGet().map(function(r){var f=fo(r[0]);return f&&po(f,r[1])?[f,po(f,r[1])]:null}).filter(Boolean)).map(function(x){return{t:x[1].title||'Untitled prompt',s:(v?'':'Recent · ')+x[0].name,a:'op',id:x[1].id,f:x[0].id}});
@@ -602,13 +606,28 @@ function reactTap(){
  if(AR.stage==='ready'){AR.score=Date.now()-AR.started;AR.stage='done';try{var b=gBest('reaction');if(!b||AR.score<b){gSave('reaction',AR.score);toast('New personal best!')}}catch(e){}render()}
 }
 function reactReset(){clearTimeout(AR.timer);AR.stage='idle';AR.score=0;render()}
+
+function labNotes(){try{return localStorage.getItem('originlab_playground_notes')||''}catch(e){return''}}
+function playground(){
+ var a='#d9b45f',b='#0d0e10',ang=135;
+ return '<div class="gtop"><button class="ib" data-a="go" data-id="v" aria-label="Back home">'+ic('back')+'</button><div class="rt"><b>🧪 Playground</b><small>Small creative experiments. Everything stays on this device.</small></div></div>'+
+ '<div class="labpage"><section class="labpanel"><h3>📝 Quick scratchpad</h3><p class="m">A lightweight note space. It autosaves locally and never touches your prompt library.</p><textarea id="labnotes" class="in" placeholder="Jot down an idea, snippet or experiment…">'+esc(labNotes())+'</textarea><div class="m" id="labnotecount">'+labNotes().length+' characters · saved on this device</div></section>'+
+ '<section class="labpanel"><h3>🌈 CSS gradient studio</h3><p class="m">Adjust two colors and an angle, then copy the generated CSS.</p><div class="labfields"><label>Start color<input class="in" id="gradA" type="color" value="'+a+'"></label><label>End color<input class="in" id="gradB" type="color" value="'+b+'"></label></div><label class="ml" for="gradAngle">Angle: <span id="gradAngleVal">'+ang+'°</span></label><input class="in" id="gradAngle" type="range" min="0" max="360" value="'+ang+'"><div class="gradpreview" id="gradPreview" style="background:linear-gradient('+ang+'deg,'+a+','+b+')"></div><textarea class="in toolout" id="gradCss" readonly>background: linear-gradient('+ang+'deg, '+a+', '+b+');</textarea><button class="bt p" data-a="gradcopy">'+ic('copy',0,18)+'Copy CSS</button></section></div>';
+}
+function toolbox(){
+ return '<div class="gtop"><button class="ib" data-a="go" data-id="v" aria-label="Back home">'+ic('back')+'</button><div class="rt"><b>🧰 Toolbox</b><small>Offline utilities for everyday text and data tasks.</small></div></div><div class="labpage"><section class="labpanel"><h3>Text & data converter</h3><p class="m">Choose an operation, paste your input, then run it. Nothing is uploaded.</p><label class="ml" for="toolOp">Operation</label><select id="toolOp" class="in"><option value="upper">UPPERCASE</option><option value="lower">lowercase</option><option value="title">Title Case</option><option value="sentence">Sentence case</option><option value="reverse">Reverse text</option><option value="trim">Trim extra whitespace</option><option value="lines">Remove blank lines</option><option value="jsonPretty">Format JSON</option><option value="jsonMin">Minify JSON</option><option value="urlEnc">URL encode</option><option value="urlDec">URL decode</option><option value="b64Enc">Base64 encode (UTF-8)</option><option value="b64Dec">Base64 decode (UTF-8)</option></select><label class="ml" for="toolIn">Input</label><textarea id="toolIn" class="in" placeholder="Paste or type text here…"></textarea><div class="bar"><button class="bt p" data-a="toolrun">Run tool</button><button class="bt" data-a="toolclear">Clear</button><span class="m" id="toolcount" style="align-self:center">0 characters</span></div><label class="ml" for="toolOut">Output</label><textarea id="toolOut" class="in toolout" readonly placeholder="Your result will appear here…"></textarea><button class="bt" data-a="toolcopy">'+ic('copy',0,18)+'Copy output</button></section><section class="labpanel"><h3>🔒 Privacy note</h3><p class="m">These tools run in your browser. Your text is not sent to a server. Avoid pasting passwords or other sensitive information into shared devices.</p></section></div>';
+}
+function gradientUpdate(){var a=$('#gradA'),b=$('#gradB'),g=$('#gradAngle');if(!a||!b||!g)return;var v='background: linear-gradient('+g.value+'deg, '+a.value+', '+b.value+');',pr=$('#gradPreview');if(pr)pr.style.background='linear-gradient('+g.value+'deg,'+a.value+','+b.value+')';var out=$('#gradCss');if(out)out.value=v;var av=$('#gradAngleVal');if(av)av.textContent=g.value+'°'}
+function toolRun(){var i=$('#toolIn'),o=$('#toolOut'),sel=$('#toolOp');if(!i||!o||!sel)return;var v=i.value,r='';try{switch(sel.value){case'upper':r=v.toUpperCase();break;case'lower':r=v.toLowerCase();break;case'title':r=v.toLowerCase().replace(/(^|[\s\-])([a-z])/g,function(_,a,b){return a+b.toUpperCase()});break;case'sentence':r=v.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g,function(_,a,b){return a+b.toUpperCase()});break;case'reverse':r=Array.from(v).reverse().join('');break;case'trim':r=v.split(/\s+/).filter(Boolean).join(' ');break;case'lines':r=v.split(/\r?\n/).filter(function(x){return x.trim()}).join('\n');break;case'jsonPretty':r=JSON.stringify(JSON.parse(v),null,2);break;case'jsonMin':r=JSON.stringify(JSON.parse(v));break;case'urlEnc':r=encodeURIComponent(v);break;case'urlDec':r=decodeURIComponent(v);break;case'b64Enc':r=btoa(unescape(encodeURIComponent(v)));break;case'b64Dec':r=decodeURIComponent(escape(atob(v.trim())));break;default:r=v}o.value=r;toast('Tool completed')}catch(e){o.value='Error: '+(e&&e.message||'Invalid input');toast('Could not process input')}}
+function toolCount(){var i=$('#toolIn'),c=$('#toolcount');if(i&&c)c.textContent=i.value.length+' characters · '+(i.value.trim()?(i.value.trim().match(/\S+/g)||[]).length:0)+' words'}
+
 function render(){
  try{
   applyTheme();document.documentElement.style.setProperty('--efs',(UI().efs||15)+'px');var ob=$('.tb'),sl=ob?ob.scrollLeft:0;
   if(S.fid&&!fo(S.fid)){S.fid=null;S.pid=null}
   if(S.pid&&!po(fo(S.fid),S.pid))S.pid=null;
   var h=hdr();
-  if(S.tab==='a')h+=arcade();else if(S.tab==='s')h+=search();else if(S.tab==='t')h+=theme();else if(S.tab==='d')h+=data();else if(S.tab==='p')h+=gallery();else if(S.tab==='u')h+=studio();else if(S.tab==='g')h+=settings();else if(S.tab==='c'&&!S.fid&&!S.pid)h+=vault(1);
+  if(S.tab==='a')h+=arcade();else if(S.tab==='x')h+=playground();else if(S.tab==='y')h+=toolbox();else if(S.tab==='s')h+=search();else if(S.tab==='t')h+=theme();else if(S.tab==='d')h+=data();else if(S.tab==='p')h+=gallery();else if(S.tab==='u')h+=studio();else if(S.tab==='g')h+=settings();else if(S.tab==='c'&&!S.fid&&!S.pid)h+=vault(1);
   else if(S.pid)h+=editor();else if(S.fid)h+=version();else h+=dash();
   var k=S.tab+'|'+S.fid+'|'+S.pid,chg=k!==LK;$('#app').className='w'+(chg?' an':'');LK=k;
   $('#app').innerHTML=h;$('#nv').innerHTML=nav();
@@ -698,6 +717,10 @@ function del(fn,m){U=JSON.stringify(D);fn();save();toast(m,1)}
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-a]');if(!t)return;
  var a=t.dataset.a,id=t.dataset.id,f=S.fid?fo(S.fid):null,p=f&&S.pid?po(f,S.pid):null;
+ if(a==='gradcopy'){copyText($('#gradCss')?$('#gradCss').value:'');return}
+ else if(a==='toolrun'){toolRun();return}
+ else if(a==='toolclear'){if($('#toolIn'))$('#toolIn').value='';if($('#toolOut'))$('#toolOut').value='';toolCount();return}
+ else if(a==='toolcopy'){copyText($('#toolOut')?$('#toolOut').value:'');return}
  if(a==='react'){reactTap();return}
  else if(a==='reactreset'){reactReset();return}
  else if(a==='gameopen'){gameStart(id);return}
@@ -779,6 +802,9 @@ document.addEventListener('click',function(e){
  else if(a==='rs'){try{var d=JSON.parse($('#bx').value);if(!d||!(d.f||d.folders))throw 0;U=JSON.stringify(D);D=norm(d);save();toast('Restored',1)}catch(x){toast('Paste a valid backup in the box first');return}}
  render()});
 document.addEventListener('input',function(e){
+ if(e.target.id==='labnotes'){try{localStorage.setItem('originlab_playground_notes',e.target.value)}catch(x){}var nc=$('#labnotecount');if(nc)nc.textContent=e.target.value.length+' characters · saved on this device';return}
+ if(['gradA','gradB','gradAngle'].indexOf(e.target.id)>-1){gradientUpdate();return}
+ if(e.target.id==='toolIn'){toolCount();return}
  var i=e.target.id,f=S.fid?fo(S.fid):null;
  if(i==='q'){S.q=e.target.value;var m=$('#m'),k=search();m.innerHTML=k.slice(k.indexOf('<div id="m">')+12,k.lastIndexOf('</div>'))}
  else if(i==='pt'){var p1=po(f,S.pid);p1.title=e.target.value;p1.t=Date.now();sched()}
