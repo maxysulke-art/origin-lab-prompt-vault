@@ -50,6 +50,7 @@ h2{font-size:.72rem;font-weight:650;color:var(--mut);margin:26px 2px 10px;letter
 .mo{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
 .ms{width:100%;max-height:85vh;overflow:auto;background:var(--bg);color:var(--fg);padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0}
 .ml{display:block;font-size:.82rem;color:var(--mut);margin:10px 2px 4px}
+.fc{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}.fc button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--s1);color:var(--fg);font-size:.8rem}.fc button.on{background:var(--ac);color:var(--on)}
 .bn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;margin:0 0 14px;background:var(--s1);border:1px solid var(--ln);border-radius:16px;font-size:.88rem}.bn span{flex:1 1 100%}
 .rt small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem}
 .vt{font-family:var(--mono);font-weight:600;font-size:1.02rem}
@@ -232,6 +233,7 @@ body[data-fam=aqua] nav .on{background:linear-gradient(180deg,#8fd6ff 0,#1f9bf0 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac2)"/><stop offset="1" style="stop-color:var(--ac)"/></linearGradient></defs></svg>
 <div class="w" id="app"></div>
 <nav id="nv"></nav>
+<input type="file" id="rf" accept=".json,application/json" hidden>
 <input type="file" id="up" accept=".txt,.md,text/plain,text/markdown" multiple hidden>
 <div id="t" role="status"></div>
 <script>
@@ -246,7 +248,7 @@ function norm(d){
   var fs=Array.isArray(x.files)?x.files:Array.isArray(x.prompts)?x.prompts:[];
   o.f.push({id:String(x.id||uid()),name:String(x.name||x.title||'Untitled'),files:fs.filter(function(p){return p&&typeof p==='object'}).map(function(p){
    var b=p.body!=null?p.body:p.text!=null?p.text:p.content!=null?p.content:'';
-   return{id:String(p.id||uid()),title:String(p.title||p.name||''),body:String(b),t:+p.t||0,pin:p.pin?1:0}})})});
+   return{id:String(p.id||uid()),title:String(p.title||p.name||''),body:String(b),t:+p.t||0,pin:p.pin?1:0,tags:Array.isArray(p.tags)?p.tags.map(String):[],cat:String(p.cat||''),h:Array.isArray(p.h)?p.h.slice(0,15):[]}})})});
  if(typeof d.ac==='string')o.ac=d.ac;
  o.oled=d.oled?1:0;o.hp=d.hp?1:0;o.hr=d.hr?1:0;return o}
 try{raw=localStorage.getItem(K)}catch(e){}
@@ -338,20 +340,20 @@ function vault(){
  if(S.nf)h+='<div class="bar"><input id="nfn" class="in" style="flex:1;margin:0" placeholder="Version name, for example V3.3" aria-label="Version name"><button class="bt p" data-a="nfok">Add</button></div>';
  return h+'<div class="lst vl">'+D.f.map(function(f){var l=f.files.reduce(function(m,p){return Math.max(m,p.t||0)},0);return'<button class="row" style="--h:'+hue(f.name)+'" data-a="of" data-id="'+f.id+'"><span class="tl" style="--h:'+hue(f.name)+'">'+ic('folder',0,22)+'</span><span class="rt"><b class="vt">'+esc(f.name)+'</b><small>'+cnt(f.files.length)+(l?' · '+ago(l):'')+'</small></span><span class="chev">'+ic('chev',0,18)+'</span></button>'}).join('')+'</div>'}
 function version(){var f=fo(S.fid);
- return'<div class="bar"><button class="bt p" data-a="newp">'+ic('plus',0,18)+'New prompt</button><button class="bt" data-a="up">'+ic('up',0,18)+'Upload</button></div><input id="fn" class="in" value="'+esc(f.name)+'" aria-label="Version name">'+lstP(f.files.map(function(p){return[f,p]}).sort(function(x,y){return(y[1].pin||0)-(x[1].pin||0)}),0,'No prompts yet. Add one or upload a .txt or .md file.')+'<div class="bar" style="margin-top:18px"><button class="bt d" data-a="delf">'+ic('trash',0,18)+'Delete this version</button></div>'}
+ return'<div class="bar"><button class="bt p" data-a="newp">'+ic('plus',0,18)+'New prompt</button><button class="bt" data-a="up">'+ic('up',0,18)+'Upload</button><button class="bt" data-a="tpls">'+ic('layers',0,18)+'Templates</button></div><input id="fn" class="in" value="'+esc(f.name)+'" aria-label="Version name">'+lstP(f.files.map(function(p){return[f,p]}).sort(function(x,y){return(y[1].pin||0)-(x[1].pin||0)}),0,'No prompts yet. Add one or upload a .txt or .md file.')+'<div class="bar" style="margin-top:18px"><button class="bt d" data-a="delf">'+ic('trash',0,18)+'Delete this version</button></div>'}
 function stats(b){var w=(b.trim().match(/\S+/g)||[]).length;return w+' words, '+b.length+' characters, about '+Math.ceil(b.length/4)+' tokens'}
 function editor(){var f=fo(S.fid),p=po(f,S.pid);
- return'<input id="pt" class="in" value="'+esc(p.title)+'" placeholder="Prompt title" aria-label="Title"><textarea id="pb" class="in" placeholder="Paste or write the prompt here. Use {{name}} for fill-in blanks." aria-label="Prompt text">'+esc(p.body)+'</textarea><div class="st" id="st">'+stats(p.body)+'</div><div class="bar"><button class="bt p" data-a="copy">'+ic('copy',0,18)+'Copy</button><button class="bt" data-a="pinp">'+ic('star',p.pin,18)+(p.pin?'Unpin':'Pin')+'</button><button class="bt" data-a="dup">'+ic('layers',0,18)+'Duplicate</button>'+(navigator.share?'<button class="bt" data-a="shr">'+ic('share',0,18)+'Share</button>':'')+'<button class="bt d" data-a="delp">'+ic('trash',0,18)+'Delete</button></div>'}
+ return'<input id="pt" class="in" value="'+esc(p.title)+'" placeholder="Prompt title" aria-label="Title"><textarea id="pb" class="in" placeholder="Paste or write the prompt here. Use {{name}} for fill-in blanks." aria-label="Prompt text">'+esc(p.body)+'</textarea><div class="st" id="st">'+stats(p.body)+'</div><input id="pc" class="in" list="cl" value="'+esc(p.cat||'')+'" placeholder="Category, e.g. Video" aria-label="Category"><datalist id="cl">'+uq('c').map(function(x){return'<option value="'+esc(x)+'">'}).join('')+'</datalist><input id="pg" class="in" value="'+esc((p.tags||[]).join(', '))+'" placeholder="Tags, comma separated" aria-label="Tags"><div class="bar"><button class="bt" data-a="ana">Analyze</button><button class="bt" data-a="his">History</button></div><div class="bar"><button class="bt p" data-a="copy">'+ic('copy',0,18)+'Copy</button><button class="bt" data-a="pinp">'+ic('star',p.pin,18)+(p.pin?'Unpin':'Pin')+'</button><button class="bt" data-a="dup">'+ic('layers',0,18)+'Duplicate</button>'+(navigator.share?'<button class="bt" data-a="shr">'+ic('share',0,18)+'Share</button>':'')+'<button class="bt d" data-a="delp">'+ic('trash',0,18)+'Delete</button></div>'}
 function search(){
- var q=S.q.trim().toLowerCase(),r=allP();
- if(q)r=r.filter(function(x){return(x[1].title+' '+x[1].body+' '+x[0].name).toLowerCase().indexOf(q)>-1});else r.sort(function(x,y){return(y[1].t||0)-(x[1].t||0)}),r=r.slice(0,8);
- return'<input id="q" class="in" type="search" placeholder="Search every prompt in every version" value="'+esc(S.q)+'" aria-label="Search"><div id="m">'+(q?'':'<h2 style="margin-top:6px">Latest</h2>')+lstP(r,1,q?'No prompt matches that search.':'Nothing here yet. Add a prompt in any version.')+'</div>'}
+ var q=S.q.trim().toLowerCase(),r=allP().filter(function(x){return(!S.tag||(x[1].tags||[]).indexOf(S.tag)>-1)&&(!S.cat||x[1].cat===S.cat)});
+ if(q)r=r.filter(function(x){return(x[1].title+' '+x[1].body+' '+x[0].name+' '+(x[1].tags||[]).join(' ')+' '+(x[1].cat||'')).toLowerCase().indexOf(q)>-1});else r.sort(function(x,y){return(y[1].t||0)-(x[1].t||0)}),r=r.slice(0,8);
+ return'<input id="q" class="in" type="search" placeholder="Search every prompt in every version" value="'+esc(S.q)+'" aria-label="Search">'+chips()+'<div id="m">'+(q?'':'<h2 style="margin-top:6px">Latest</h2>')+lstP(r,1,q?'No prompt matches that search.':'Nothing here yet. Add a prompt in any version.')+'</div>'}
 function cards(l){return Object.keys(TH).filter(function(n){return!!TH[n][1]===l}).map(function(n){var t=TH[n],x=t[15]||{};
  return'<button class="tc'+(n===D.ac?' on':'')+'" data-a="ac" data-id="'+n+'" style="'+cv(t)+'" aria-label="'+t[0]+(n===D.ac?' (selected)':'')+'"><span class="pv" data-n="'+t[11]+'" style="--b:'+t[4]+';--s:'+t[5]+';--l:'+t[7]+';--f:'+t[8]+';--bi:'+(x.bgi||'none')+';--bs:'+(x.bgs||'auto')+'"><i></i><u></u><u></u><s><b></b><b></b><b></b><b></b></s></span><span>'+t[0]+'</span></button>'}).join('')}
 function theme(){
  return'<p class="m" style="margin:0 0 4px">Each style changes colors, shapes and where the navigation icons sit.</p><h2 style="margin-top:14px">Dark themes</h2><div class="thg">'+cards(false)+'</div><h2>Light themes</h2><div class="thg">'+cards(true)+'</div><h2>Home screen</h2><button class="tg'+(D.hp?'':' on')+'" data-a="hp" role="switch" aria-checked="'+(D.hp?'false':'true')+'"><span class="rt"><b>Show Pinned</b><small class="m">Pinned prompts at the top of the vault</small></span><i></i></button><button class="tg'+(D.hr?'':' on')+'" data-a="hr" role="switch" aria-checked="'+(D.hr?'false':'true')+'"><span class="rt"><b>Show Recently edited</b><small class="m">Your latest three prompts</small></span><i></i></button><h2>Display</h2><button class="tg'+(D.oled?' on':'')+'" data-a="oled" role="switch" aria-checked="'+(D.oled?'true':'false')+'"><span class="rt"><b>Pure black</b><small class="m">Deeper background on dark themes, saves battery on OLED screens</small></span><i></i></button>'}
 function data(){
- return'<h2 style="margin-top:6px">Backup</h2><p class="m" style="margin:0 0 6px">Last backup: '+(LB()?ago(LB()):'never')+'</p><p class="m" style="margin:0 0 10px">Back up puts all your prompts in the box and copies them. Paste a saved backup into the box and tap Restore to bring it back.</p><textarea id="bx" class="in" style="min-height:140px" aria-label="Backup data"></textarea><div class="bar"><button class="bt p" data-a="bk">'+ic('copy',0,18)+'Back up</button><button class="bt" data-a="dl">'+ic('dl',0,18)+'Download file</button><button class="bt d" data-a="rs">Restore</button></div>'}
+ return'<h2 style="margin-top:6px">Backup</h2><p class="m" style="margin:0 0 6px">Last backup: '+(LB()?ago(LB()):'never')+'</p><p class="m" style="margin:0 0 10px">Back up puts all your prompts in the box and copies them. Paste a saved backup into the box and tap Restore to bring it back.</p><textarea id="bx" class="in" style="min-height:140px" aria-label="Backup data"></textarea><div class="bar"><button class="bt p" data-a="bk">'+ic('copy',0,18)+'Back up</button><button class="bt" data-a="dl">'+ic('dl',0,18)+'Download file</button><button class="bt d" data-a="rs">Restore</button></div><h2>Files</h2><div class="bar"><button class="bt" data-a="rfm" data-m="r">Restore file</button><button class="bt" data-a="rfm" data-m="m">Merge file</button></div><h2>Tools</h2><div class="bar"><button class="bt" data-a="dfs">Find duplicates</button></div>'}
 function nav(){return[['v','Vault','vault'],['s','Search','search'],['t','Theme','theme'],['d','Backup','data']].map(function(x){return'<button data-a="tab" data-id="'+x[0]+'" class="'+(S.tab===x[0]?'on':'')+'" aria-label="'+x[1]+'">'+ic(x[2],0,22)+x[1]+'</button>'}).join('')}
 function render(){
  try{
@@ -375,14 +377,44 @@ function copyText(t){
 function fill(b){var v=[];(b.match(/\{\{[^}]+\}\}/g)||[]).forEach(function(x){if(v.indexOf(x)<0)v.push(x)});
  for(var i=0;i<v.length;i++){var r=window.prompt('Fill in '+v[i].slice(2,-2).trim());if(r===null)return null;b=b.split(v[i]).join(r)}return b}
 function vars(b){var v=[];(b.match(/\{\{[^}]+\}\}/g)||[]).forEach(function(x){if(v.indexOf(x)<0)v.push(x)});return v}
+function pv(x){var s=x.slice(2,-2),m,o=null,d='';if((m=s.indexOf('|'))>0){d=s.slice(m+1);s=s.slice(0,m)}else if((m=s.indexOf(':'))>0){o=s.slice(m+1).split('/').map(function(z){return z.trim()}).filter(Boolean);s=s.slice(0,m)}return{n:s.trim(),d:d.trim(),o:o}}
 function VS(){try{return JSON.parse(localStorage.getItem('olpv1_vars'))||{}}catch(e){return{}}}
 function fillAsk(b,cb){var v=vars(b);if(!v.length){cb(b);return}
  var m=VS(),o=document.createElement('div');o.className='mo';
- o.innerHTML='<div class="ms"><h2 style="margin:0 0 6px">Fill in the blanks</h2>'+v.map(function(x){var n=x.slice(2,-2).trim();return'<label class="ml">'+esc(n)+'</label><textarea class="in mi" rows="1">'+esc(m[n]||'')+'</textarea>'}).join('')+'<div class="bar"><button class="bt p" id="mok">'+ic('copy',0,18)+'Copy</button><button class="bt" id="mcn">Cancel</button></div></div>';
+ o.innerHTML='<div class="ms"><h2 style="margin:0 0 6px">Fill in the blanks</h2>'+v.map(function(x){var q=pv(x),sv=m[q.n]!=null?m[q.n]:q.d;return'<label class="ml">'+esc(q.n)+'</label>'+(q.o?'<select class="in mi">'+q.o.map(function(z){return'<option'+(z===sv?' selected':'')+'>'+esc(z)+'</option>'}).join('')+'</select>':'<textarea class="in mi" rows="1">'+esc(sv)+'</textarea>')}).join('')+'<div class="bar"><button class="bt p" id="mok">'+ic('copy',0,18)+'Copy</button><button class="bt" id="mcn">Cancel</button></div></div>';
  document.body.appendChild(o);o.querySelector('.mi').focus();
  o.querySelector('#mcn').onclick=function(){o.remove()};
  o.onclick=function(e){if(e.target===o)o.remove()};
- o.querySelector('#mok').onclick=function(){var r=b,sv=VS(),f=o.querySelectorAll('.mi');v.forEach(function(x,i){var n=x.slice(2,-2).trim();sv[n]=f[i].value;r=r.split(x).join(f[i].value)});try{localStorage.setItem('olpv1_vars',JSON.stringify(sv))}catch(e){}o.remove();cb(r)}}
+ o.querySelector('#mok').onclick=function(){var r=b,sv=VS(),f=o.querySelectorAll('.mi');v.forEach(function(x,i){sv[pv(x).n]=f[i].value;r=r.split(x).join(f[i].value)});try{localStorage.setItem('olpv1_vars',JSON.stringify(sv))}catch(e){}o.remove();cb(r)}}
+function shut(){var o=$('.mo');if(o)o.remove()}
+function sheet(t,h){shut();var o=document.createElement('div');o.className='mo';o.innerHTML='<div class="ms"><h2 style="margin:0 0 8px">'+t+'</h2>'+h+'<div class="bar"><button class="bt" data-a="cls">Close</button></div></div>';o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)}
+function hsnap(p,f){p.h=p.h||[];var l=p.h[0];if(!p.body.trim()||(l&&l.b===p.body))return;if(f||!l||Date.now()-l.t>3e5){p.h.unshift({t:Date.now(),ti:p.title,b:p.body});p.h=p.h.slice(0,15)}}
+function hisHtml(p){var h=p.h||[];return h.length?'<div class="lst">'+h.map(function(x,i){return'<button class="row" data-a="hr" data-id="'+i+'"><span class="rt"><b>'+esc(x.ti||'Untitled')+'</b><small>'+ago(x.t)+' · '+(x.b.match(/\S+/g)||[]).length+' words · tap to restore</small></span></button>'}).join('')+'</div>':'<p class="m">No history yet. Snapshots are saved as you edit.</p>'}
+function dl2(b){var a={},s=b.split('\n').map(function(z){return z.trim()}).filter(function(z){return z.length>20});return s.some(function(z){return a[z]++?1:(a[z]=1,0)})}
+function ana(b){var w=(b.match(/\S+/g)||[]).length,L=b.toLowerCase();return[
+ [w>=25,'Add more context (25+ words)','Enough context'],
+ [/you are|act as|role|tum ho|ban jao/.test(L),'Add a role, like "You are a ..."','Role defined'],
+ [/format|output|json|table|bullet|step|sections?/.test(L),'State the output format','Output format stated'],
+ [/must|never|do not|don't|avoid|only|rule/.test(L),'Add rules (do and do not)','Rules present'],
+ [/example|for instance|sample|e\.g\./.test(L),'Add one example','Example given'],
+ [!/something|stuff|nice|good|etc\b|kuch bhi/.test(L),'Remove vague words (something, nice, good)','No vague words'],
+ [!dl2(b),'Repeated lines found, remove them','No repeated lines'],
+ [w<1500,'Very long, consider splitting','Length is fine']]}
+function anaHtml(b){var c=ana(b),ok=c.filter(function(x){return x[0]}).length,vs=vars(b).length;return'<p class="m" style="margin:0 0 8px"><b>Score '+Math.round(ok/c.length*100)+'/100</b> · '+vs+' variable'+(vs===1?'':'s')+'</p><div class="lst">'+c.map(function(x){return'<div class="row"><span class="rt"><b>'+(x[0]?'✓ ':'✗ ')+esc(x[0]?x[2]:x[1])+'</b></span></div>'}).join('')+'</div>'+(MS(b)?'<div class="bar"><button class="bt p" data-a="enh">Add missing sections</button></div>':'')}
+function MS(b){var L=b.toLowerCase(),o='';if(!/you are|act as|role/.test(L))o+='\n\nROLE: You are ...';if(!/format|output/.test(L))o+='\n\nOUTPUT FORMAT: ...';if(!/must|never|do not|rule/.test(L))o+='\n\nRULES:\n- Do ...\n- Do not ...';if(!/example/.test(L))o+='\n\nEXAMPLE: ...';return o}
+function wset(b){var o={};(b.toLowerCase().match(/\S+/g)||[]).forEach(function(x){o[x]=1});return o}
+function dupHtml(){var a=allP(),s=a.map(function(x){return wset(x[1].body)}),h='',n=0;
+ for(var i=0;i<a.length;i++)for(var j=i+1;j<a.length;j++){var A=s[i],B=s[j],ka=Object.keys(A),it=0;ka.forEach(function(k){if(B[k])it++});var u=ka.length+Object.keys(B).length-it,sm=u?it/u:0;
+  if(sm>=.85&&ka.length>3){n++;h+='<div class="row" style="flex-wrap:wrap"><span class="rt"><b>'+Math.round(sm*100)+'% same</b><small>'+esc(a[i][0].name+': '+a[i][1].title)+'</small><small>'+esc(a[j][0].name+': '+a[j][1].title)+'</small></span><button class="bt d" data-a="dfd" data-f="'+a[j][0].id+'" data-id="'+a[j][1].id+'">Delete 2nd</button></div>'}}
+ return n?'<div class="lst">'+h+'</div>':'<p class="m">No duplicates found.</p>'}
+function uq(k){var o={};allP().forEach(function(x){var p=x[1];(k==='t'?p.tags||[]:p.cat?[p.cat]:[]).forEach(function(z){o[z]=1})});return Object.keys(o).sort()}
+function chips(){var t=uq('t'),c=uq('c');if(!t.length&&!c.length)return'';return'<div class="fc">'+c.map(function(x){return'<button data-a="ft" data-k="c" data-id="'+esc(x)+'" class="'+(S.cat===x?'on':'')+'">'+esc(x)+'</button>'}).join('')+t.map(function(x){return'<button data-a="ft" data-k="t" data-id="'+esc(x)+'" class="'+(S.tag===x?'on':'')+'">#'+esc(x)+'</button>'}).join('')+'</div>'}
+var TP=[
+['Video script (Hinglish)','Tum ek Hinglish video script writer ho.\nTopic: {{topic}}\nLength: {{seconds|45}} seconds\nTone: {{tone:dramatic/serious/funny}}\n\nOUTPUT FORMAT:\n- Hook (first 3 seconds)\n- 5 short scenes with voiceover\n- Closing line\n\nRULES:\n- Simple Hindi-English mix\n- No unverified facts'],
+['Image prompt','Create a detailed image prompt.\nSubject: {{subject}}\nStyle: {{style:cinematic/realistic/illustration}}\nAspect ratio: {{ratio|9:16}}\n\nInclude lighting, camera angle, colors and mood. Output one paragraph.'],
+['Summarizer','You are a careful summarizer.\nSummarize the text below in {{points|5}} bullet points.\n\nTEXT:\n{{text}}\n\nRULES:\n- Keep key numbers\n- Do not add new facts'],
+['Rewrite and improve','You are an editor.\nRewrite the text in a {{tone:simple/formal/friendly}} tone, keeping the meaning.\n\nTEXT:\n{{text}}\n\nOUTPUT FORMAT: final text only.'],
+['Code reviewer','You are a senior {{language|JavaScript}} reviewer.\nReview the code below for bugs, readability and performance.\n\nCODE:\n{{code}}\n\nOUTPUT FORMAT:\n1. Bugs\n2. Improvements\n3. Fixed code']];
 function LB(){try{return+localStorage.getItem('olpv1_lb')||0}catch(e){return 0}}
 function setLB(){try{localStorage.setItem('olpv1_lb',Date.now())}catch(e){}}
 function bnr(n){var s=0;try{s=+localStorage.getItem('olpv1_sn')||0}catch(e){}var l=LB(),w=Date.now();if(!n||w-l<6048e5||w-s<1728e5)return'';return'<div class="bn"><span>'+(l?'Last backup '+ago(l)+'.':'No backup yet.')+' Save one so your prompts stay safe.</span><button class="bt p" data-a="bnow">Back up</button><button class="bt" data-a="bsn">Later</button></div>'}
@@ -403,6 +435,17 @@ document.addEventListener('click',function(e){
  else if(a==='pinp'){p.pin=p.pin?0:1;save();toast(p.pin?'Pinned':'Unpinned')}
  else if(a==='copy'){fillAsk(p.body,copyText);return}
  else if(a==='qc'){var qf=fo(t.dataset.f),qp=po(qf,t.dataset.id);if(qp)fillAsk(qp.body,copyText);return}
+ else if(a==='cls'){shut();return}
+ else if(a==='ft'){var k=t.dataset.k;if(k==='t')S.tag=S.tag===id?'':id;else S.cat=S.cat===id?'':id}
+ else if(a==='tpls'){sheet('Templates','<div class="lst">'+TP.map(function(x,i){return'<button class="row" data-a="tpl" data-id="'+i+'"><span class="rt"><b>'+esc(x[0])+'</b><small>'+esc(x[1].slice(0,60).replace(/\s+/g,' '))+'</small></span></button>'}).join('')+'</div>');return}
+ else if(a==='tpl'){shut();var tp=TP[+id],n2={id:uid(),title:tp[0],body:tp[1],t:Date.now(),pin:0,tags:[],cat:'',h:[]};f.files.unshift(n2);S.pid=n2.id;save()}
+ else if(a==='ana'){sheet('Prompt analyzer',anaHtml(p.body));return}
+ else if(a==='enh'){shut();hsnap(p,1);p.body=p.body.replace(/\s+$/,'')+MS(p.body);p.t=Date.now();save();toast('Sections added')}
+ else if(a==='his'){sheet('Version history',hisHtml(p));return}
+ else if(a==='hr'){shut();var sn=p.h[+id];hsnap(p,1);p.title=sn.ti;p.body=sn.b;p.t=Date.now();save();toast('Restored')}
+ else if(a==='dfs'){sheet('Duplicate finder',dupHtml());return}
+ else if(a==='dfd'){shut();var df=fo(t.dataset.f);del(function(){df.files=df.files.filter(function(x){return x.id!==id})},'Duplicate deleted')}
+ else if(a==='rfm'){S.rm=t.dataset.m;$('#rf').click();return}
  else if(a==='bnow'){S.tab='d';S.fid=null;S.pid=null}
  else if(a==='bsn'){try{localStorage.setItem('olpv1_sn',Date.now())}catch(e){}}
  else if(a==='shr'){navigator.share({title:p.title,text:p.body}).catch(function(){});return}
@@ -415,19 +458,22 @@ document.addEventListener('click',function(e){
  else if(a==='hr'){D.hr=D.hr?0:1;save()}
  else if(a==='oled'){D.oled=D.oled?0:1;save()}
  else if(a==='bk'){var j=JSON.stringify(D);$('#bx').value=j;copyText(j);setLB();return}
- else if(a==='dl'){var bl=new Blob([JSON.stringify(D)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='prompt-vault-backup.json';document.body.appendChild(l);l.click();l.remove();setLB();return}
+ else if(a==='dl'){var bl=new Blob([JSON.stringify(D)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='prompt-vault-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();setLB();return}
  else if(a==='rs'){try{var d=JSON.parse($('#bx').value);if(!d||!(d.f||d.folders))throw 0;U=JSON.stringify(D);D=norm(d);save();toast('Restored',1)}catch(x){toast('Paste a valid backup in the box first');return}}
  render()});
 document.addEventListener('input',function(e){
  var i=e.target.id,f=S.fid?fo(S.fid):null;
  if(i==='q'){S.q=e.target.value;var m=$('#m'),k=search();m.innerHTML=k.slice(k.indexOf('<div id="m">')+12,k.lastIndexOf('</div>'))}
- else if(i==='pt'||i==='pb'){var p=po(f,S.pid);if(i==='pt')p.title=e.target.value;else{p.body=e.target.value;$('#st').textContent=stats(p.body)}p.t=Date.now();clearTimeout(save.h);save.h=setTimeout(save,300)}
+ else if(i==='pt'||i==='pb'){var p=po(f,S.pid);if(i==='pt')p.title=e.target.value;else{hsnap(p);p.body=e.target.value;$('#st').textContent=stats(p.body)}p.t=Date.now();clearTimeout(save.h);save.h=setTimeout(save,300)}
+ else if(i==='pc'){po(f,S.pid).cat=e.target.value.trim();clearTimeout(save.h);save.h=setTimeout(save,300)}
+ else if(i==='pg'){po(f,S.pid).tags=e.target.value.split(',').map(function(z){return z.trim().replace(/^#/,'')}).filter(Boolean);clearTimeout(save.h);save.h=setTimeout(save,300)}
  else if(i==='fn'){f.name=e.target.value;clearTimeout(save.h);save.h=setTimeout(save,300)}});
 $('#up').addEventListener('change',function(e){
  var f=fo(S.fid);if(!f)return;
  var fs=Array.prototype.slice.call(e.target.files),left=fs.length;
  fs.forEach(function(x){var r=new FileReader();r.onload=function(){f.files.unshift({id:uid(),title:x.name.replace(/\.(txt|md)$/i,''),body:String(r.result),t:Date.now(),pin:0});if(--left===0){save();render();toast('Uploaded')}};r.onerror=function(){if(--left===0){save();render()}};r.readAsText(x)});
  e.target.value=''});
+$('#rf').addEventListener('change',function(e){var x=e.target.files[0];if(!x)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!(d.f||d.folders))throw 0;d=norm(d);U=JSON.stringify(D);if(S.rm==='m'){d.f.forEach(function(nf){var ef=fo(nf.id);if(!ef){D.f.push(nf);return}nf.files.forEach(function(q){if(!po(ef,q.id))ef.files.push(q)})})}else D=d;save();render();toast(S.rm==='m'?'Merged':'Restored',1)}catch(er){toast('Not a valid backup file')}};r.readAsText(x);e.target.value=''});
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
