@@ -227,6 +227,21 @@ body[data-fam=aqua] nav .on{background:linear-gradient(180deg,#8fd6ff 0,#1f9bf0 
 .pv s b:first-child{background:var(--c);border-color:var(--c)}
 .pv[data-n=tiles] s b,.pv[data-n=brut] s b{border-radius:3px}
 .pv[data-n=island] s,.pv[data-n=seg] s,.pv[data-n=track] s,.pv[data-n=dock] s{padding:2px 4px;border-radius:9px;background:var(--s);border:1px solid var(--l)}
+
+.hero{padding:18px 2px 6px}.hh{font-size:1.65rem;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;background:linear-gradient(120deg,var(--fg) 30%,var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}.hero .m{margin:0 0 14px}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 20px}
+.sc{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:2px}.sc b{font-size:1.6rem;line-height:1.1}.sc small{color:var(--mut);font-size:.78rem}
+.nb{display:none}
+@media(min-width:560px){.sg{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){
+body nav#nv{position:fixed;left:0;top:0;bottom:0;right:auto;transform:none;width:232px;height:auto;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:20px 12px;border:0;border-right:1px solid var(--ln);border-radius:0;background:color-mix(in srgb,var(--bg) 92%,#000);box-shadow:none}
+body nav#nv .nb{display:flex;align-items:center;gap:10px;padding:0 6px 18px;font-size:1.02rem}
+body nav#nv .nb .logo{width:34px;height:34px;border-radius:10px}
+body nav#nv button{flex:none;max-width:none;width:100%;flex-direction:row;justify-content:flex-start;gap:12px;min-height:44px;padding:0 14px;font-size:.92rem;border-radius:12px;background:none;box-shadow:none;filter:none}
+body nav#nv button::after,body nav#nv .on::before{display:none}
+body nav#nv .on{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);filter:none}
+.w{box-sizing:border-box;width:min(860px,calc(100vw - 232px));max-width:none;margin:0 0 0 max(232px,calc((100vw + 232px - 860px)/2));padding:12px 32px 48px}
+#t{bottom:24px}}
 </style>
 </head>
 <body>
@@ -239,7 +254,7 @@ body[data-fam=aqua] nav .on{background:linear-gradient(180deg,#8fd6ff 0,#1f9bf0 
 <script>
 var K='olpv1',S={tab:'v',fid:null,pid:null,q:'',nf:0,tb:0,ts:0},D=null,U=null,LK='',raw=null;
 function norm(d){
- var o={f:[],ac:'liquidD',oled:0};
+ var o={f:[],ac:'origin',oled:0};
  if(!d||typeof d!=='object'){o.f=['V2.6','V2.7','V2.8','V2.9','V3','V3.1','V3.2'].map(function(n){return{id:uid(),name:n,files:[]}});return o}
  var fl=Array.isArray(d.f)?d.f:Array.isArray(d.folders)?d.folders:Array.isArray(d)?d:[];
  fl.forEach(function(x){
@@ -256,6 +271,7 @@ try{D=JSON.parse(raw)}catch(e){D=null}
 D=norm(D);
 try{if(raw&&raw!==JSON.stringify(D)&&!localStorage.getItem('olpv1_raw'))localStorage.setItem('olpv1_raw',raw)}catch(e){}
 var TH={
+origin:['Origin',0,'#7c6cff','#5b8cff','#0b0b10','#12131a','#1a1b25','#262838','#ececf4','#8b8da3','#ffffff','island','list','noir',0,{r:'16px',rb:'12px',bgi:'radial-gradient(60% 40% at 80% -10%,rgba(124,108,255,.2),transparent 70%)'}],
 liquid:['Liquid Glass',1,'#7c5cf0','#4fd1b8','#e8e0da','rgba(255,255,255,.5)','rgba(255,255,255,.75)','rgba(255,255,255,.8)','#1d1b26','#6b6878','#ffffff','island','cards','glass',0,{r:'26px',rb:'999px',blur:'22px',shc:'inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.35),0 14px 32px rgba(90,80,130,.2)',shb:'inset 0 1px 0 #fff,0 6px 16px rgba(90,80,130,.15)',bgi:'radial-gradient(55% 35% at 90% 5%,rgba(90,110,150,.4),transparent 70%),radial-gradient(45% 35% at 8% 95%,rgba(160,130,255,.3),transparent 70%),radial-gradient(40% 30% at 92% 88%,rgba(80,220,200,.35),transparent 70%)'}],
 liquidD:['Liquid Glass Dark',0,'#8f7bff','#4de3c8','#0a0c16','rgba(255,255,255,.07)','rgba(255,255,255,.13)','rgba(255,255,255,.17)','#eef0ff','#9aa0bd','#0b0820','island','cards','glass',0,{r:'26px',rb:'999px',blur:'22px',shc:'inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),0 16px 36px rgba(0,0,0,.4)',shb:'inset 0 1px 0 rgba(255,255,255,.2),0 6px 16px rgba(0,0,0,.3)',bgi:'radial-gradient(55% 35% at 90% 5%,rgba(79,209,184,.28),transparent 70%),radial-gradient(45% 35% at 8% 95%,rgba(143,123,255,.35),transparent 70%)'}],
 frost:['Frosted Glass',1,'#6f7d62','#a99f7e','#d6d3c8','rgba(255,255,255,.4)','rgba(255,255,255,.65)','rgba(255,255,255,.7)','#2c3026','#767b6c','#ffffff','tiles','cards','glass',0,{r:'22px',rb:'16px',blur:'18px',shc:'inset 0 1px 0 rgba(255,255,255,.8),0 12px 30px rgba(90,90,70,.16)',shb:'inset 0 1px 0 rgba(255,255,255,.8),0 4px 12px rgba(90,90,70,.12)',bgi:'linear-gradient(130deg,#efede5,#cfcbbc 60%,#bfc4b3)'}],
@@ -283,7 +299,7 @@ noir:['Noir Gold',0,'#d9b45f','#f3d98b','#0d0e10','#14161a','#1c1f24','#2a2e35',
 oled:['OLED Black',0,'#ffffff','#9aa0a8','#000000','#0b0b0c','#141517','#222222','#f2f2f2','#8a8a8a','#000000','island','list','oled',0,{r:'20px'}]};
 var AC=TH;
 var DEF={r:'18px',rb:'14px',bd:'1px',shc:'0 6px 20px rgba(0,0,0,.25)',shb:'none',shi:'none',shp:'0 6px 18px color-mix(in srgb,var(--ac) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.4)',bgi:'none',bgs:'auto',font:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',gl:'1',blur:'0px'};
-function applyTheme(){var k=TH[D.ac]?D.ac:'liquidD';D.ac=k;var t=TH[k],r=document.documentElement.style,b=document.body,x=t[15]||{};
+function applyTheme(){var k=TH[D.ac]?D.ac:'origin';D.ac=k;var t=TH[k],r=document.documentElement.style,b=document.body,x=t[15]||{};
  ['ac','ac2','bg','s1','s2','ln','fg','mut','on'].forEach(function(n,i){r.setProperty('--'+n,t[i+2])});
  Object.keys(DEF).forEach(function(n){r.setProperty('--'+n,x[n]!=null?x[n]:DEF[n])});
  r.colorScheme=t[1]?'light':'dark';
@@ -321,6 +337,9 @@ function fo(id){return D.f.filter(function(x){return x.id===id})[0]}
 function po(f,id){return f&&f.files.filter(function(x){return x.id===id})[0]}
 function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){toast('Could not save. Browser storage is blocked.')}}
 function toast(m,u){var e=$('#t');e.innerHTML='<span>'+esc(m)+'</span>'+(u?'<button data-a="undo">Undo</button>':'');e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},u?5000:1800)}
+function tgt(){var f=fo(S.fid)||D.f[0];if(!f){f={id:uid(),name:'My Prompts',files:[]};D.f.push(f)}return f}
+function dash(){var a=allP(),n=a.length,up=a.filter(function(x){return(x[1].t||0)>Date.now()-6048e5}).length,pn=a.filter(function(x){return x[1].pin}).length,st=[['Prompts',n],['Collections',D.f.length],['Favorites',pn],['Updated, 7 days',up]];
+ return'<section class="hero"><div class="hh">Your prompt library, reimagined.</div><p class="m">Everything you create, organize and reuse — all in one workspace.</p><div class="bar"><button class="bt p" data-a="qnew">'+ic('plus',0,18)+'New prompt</button><button class="bt" data-a="tpls">'+ic('layers',0,18)+'Templates</button><button class="bt" data-a="up">'+ic('up',0,18)+'Import</button></div></section><div class="sg">'+st.map(function(x){return'<div class="sc"><b>'+x[1]+'</b><small>'+x[0]+'</small></div>'}).join('')+'</div>'+(n?'':'<div class="e"><div class="eb">'+ic('doc',0,26)+'</div><b>Your library is empty</b><br>Create your first prompt, or start from a template.</div>')+vault()}
 function cnt(n){return n+(n===1?' prompt':' prompts')}
 function ago(t){if(!t)return'';var m=Math.round((Date.now()-t)/6e4);if(m<1)return'just now';if(m<60)return m+'m ago';var h=Math.round(m/60);if(h<24)return h+'h ago';var d=Math.round(h/24);return d<30?d+'d ago':new Date(t).toLocaleDateString()}
 function allP(){var a=[];D.f.forEach(function(f){f.files.forEach(function(p){a.push([f,p])})});return a}
@@ -331,12 +350,12 @@ function hdr(){
  if(p)return'<div class="top"><button class="ib" data-a="back" aria-label="Back to '+esc(f.name)+'">'+ic('back')+'</button><div><h1>Edit prompt</h1><small>'+esc(f.name)+'</small></div></div>';
  if(f)return'<div class="top"><button class="ib" data-a="home" aria-label="Back to vault">'+ic('back')+'</button><div><h1 class="vt">'+esc(f.name)+'</h1><small>'+cnt(f.files.length)+'</small></div></div>';
  var n=allP().length;
- return'<div class="top"><span class="logo">'+ic('vault',0,26)+'</span><div><h1 class="gt">Origin Lab Prompt Vault</h1><small>'+D.f.length+' versions, '+cnt(n)+'</small></div><button class="ib'+(S.tb?' on':'')+'" data-a="tbar" aria-label="Themes" aria-expanded="'+(S.tb?'true':'false')+'">'+ic('palette',0,22)+'</button></div>'+(S.tb?tbar():'')}
+ return'<div class="top"><span class="logo">'+ic('vault',0,26)+'</span><div><h1 class="gt">Origin Lab</h1><small>Think better. Prompt smarter.</small></div><button class="ib'+(S.tb?' on':'')+'" data-a="tbar" aria-label="Themes" aria-expanded="'+(S.tb?'true':'false')+'">'+ic('palette',0,22)+'</button></div>'+(S.tb?tbar():'')}
 function vault(){
  var a=allP(),pn=a.filter(function(x){return x[1].pin}),rc=a.slice().sort(function(x,y){return(y[1].t||0)-(x[1].t||0)}).slice(0,3),h='';
- h+=bnr(a.length);if(pn.length&&!D.hp)h+='<h2>Pinned</h2>'+lstP(pn,1);
- if(rc.length&&rc[0][1].t&&!D.hr)h+='<h2>Recently edited</h2>'+lstP(rc,1);
- h+='<div class="hd"><h2>Versions</h2><button class="bt" data-a="newf">'+ic('plus',0,18)+'New version</button></div><div style="height:10px"></div>';
+ h+=bnr(a.length);if(pn.length&&!D.hp)h+='<h2>Favorites</h2>'+lstP(pn,1);
+ if(rc.length&&rc[0][1].t&&!D.hr)h+='<h2>Recent prompts</h2>'+lstP(rc,1);
+ h+='<div class="hd"><h2>Collections</h2><button class="bt" data-a="newf">'+ic('plus',0,18)+'New collection</button></div><div style="height:10px"></div>';
  if(S.nf)h+='<div class="bar"><input id="nfn" class="in" style="flex:1;margin:0" placeholder="Version name, for example V3.3" aria-label="Version name"><button class="bt p" data-a="nfok">Add</button></div>';
  return h+'<div class="lst vl">'+D.f.map(function(f){var l=f.files.reduce(function(m,p){return Math.max(m,p.t||0)},0);return'<button class="row" style="--h:'+hue(f.name)+'" data-a="of" data-id="'+f.id+'"><span class="tl" style="--h:'+hue(f.name)+'">'+ic('folder',0,22)+'</span><span class="rt"><b class="vt">'+esc(f.name)+'</b><small>'+cnt(f.files.length)+(l?' · '+ago(l):'')+'</small></span><span class="chev">'+ic('chev',0,18)+'</span></button>'}).join('')+'</div>'}
 function version(){var f=fo(S.fid);
@@ -354,7 +373,7 @@ function theme(){
  return'<p class="m" style="margin:0 0 4px">Each style changes colors, shapes and where the navigation icons sit.</p><h2 style="margin-top:14px">Dark themes</h2><div class="thg">'+cards(false)+'</div><h2>Light themes</h2><div class="thg">'+cards(true)+'</div><h2>Home screen</h2><button class="tg'+(D.hp?'':' on')+'" data-a="hp" role="switch" aria-checked="'+(D.hp?'false':'true')+'"><span class="rt"><b>Show Pinned</b><small class="m">Pinned prompts at the top of the vault</small></span><i></i></button><button class="tg'+(D.hr?'':' on')+'" data-a="hr" role="switch" aria-checked="'+(D.hr?'false':'true')+'"><span class="rt"><b>Show Recently edited</b><small class="m">Your latest three prompts</small></span><i></i></button><h2>Display</h2><button class="tg'+(D.oled?' on':'')+'" data-a="oled" role="switch" aria-checked="'+(D.oled?'true':'false')+'"><span class="rt"><b>Pure black</b><small class="m">Deeper background on dark themes, saves battery on OLED screens</small></span><i></i></button>'}
 function data(){
  return'<h2 style="margin-top:6px">Backup</h2><p class="m" style="margin:0 0 6px">Last backup: '+(LB()?ago(LB()):'never')+'</p><p class="m" style="margin:0 0 10px">Back up puts all your prompts in the box and copies them. Paste a saved backup into the box and tap Restore to bring it back.</p><textarea id="bx" class="in" style="min-height:140px" aria-label="Backup data"></textarea><div class="bar"><button class="bt p" data-a="bk">'+ic('copy',0,18)+'Back up</button><button class="bt" data-a="dl">'+ic('dl',0,18)+'Download file</button><button class="bt d" data-a="rs">Restore</button></div><h2>Files</h2><div class="bar"><button class="bt" data-a="rfm" data-m="r">Restore file</button><button class="bt" data-a="rfm" data-m="m">Merge file</button></div><h2>Tools</h2><div class="bar"><button class="bt" data-a="dfs">Find duplicates</button></div>'}
-function nav(){return[['v','Vault','vault'],['s','Search','search'],['t','Theme','theme'],['d','Backup','data']].map(function(x){return'<button data-a="tab" data-id="'+x[0]+'" class="'+(S.tab===x[0]?'on':'')+'" aria-label="'+x[1]+'">'+ic(x[2],0,22)+x[1]+'</button>'}).join('')}
+function nav(){return'<div class="nb"><span class="logo">'+ic('vault',0,20)+'</span><b>Origin Lab</b></div>'+[['v','Home','vault'],['s','Prompts','search'],['t','Theme','theme'],['d','Backup','data']].map(function(x){return'<button data-a="tab" data-id="'+x[0]+'" class="'+(S.tab===x[0]?'on':'')+'" aria-label="'+x[1]+'">'+ic(x[2],0,22)+x[1]+'</button>'}).join('')}
 function render(){
  try{
   applyTheme();var ob=$('.tb'),sl=ob?ob.scrollLeft:0;
@@ -362,7 +381,7 @@ function render(){
   if(S.pid&&!po(fo(S.fid),S.pid))S.pid=null;
   var h=hdr();
   if(S.tab==='s')h+=search();else if(S.tab==='t')h+=theme();else if(S.tab==='d')h+=data();
-  else if(S.pid)h+=editor();else if(S.fid)h+=version();else h+=vault();
+  else if(S.pid)h+=editor();else if(S.fid)h+=version();else h+=dash();
   var k=S.tab+'|'+S.fid+'|'+S.pid;$('#app').className='w'+(k!==LK?' an':'');LK=k;
   $('#app').innerHTML=h;$('#nv').innerHTML=nav();
   var nb=$('.tb');if(nb){var on=$('.ch.on');if(S.ts&&on){on.scrollIntoView({inline:'center',block:'nearest'});S.ts=0}else nb.scrollLeft=sl}
@@ -435,10 +454,11 @@ document.addEventListener('click',function(e){
  else if(a==='pinp'){p.pin=p.pin?0:1;save();toast(p.pin?'Pinned':'Unpinned')}
  else if(a==='copy'){fillAsk(p.body,copyText);return}
  else if(a==='qc'){var qf=fo(t.dataset.f),qp=po(qf,t.dataset.id);if(qp)fillAsk(qp.body,copyText);return}
+ else if(a==='qnew'){var g1=tgt(),n1={id:uid(),title:'Untitled prompt',body:'',t:Date.now(),pin:0,tags:[],cat:'',h:[]};g1.files.unshift(n1);S.tab='v';S.fid=g1.id;S.pid=n1.id;save()}
  else if(a==='cls'){shut();return}
  else if(a==='ft'){var k=t.dataset.k;if(k==='t')S.tag=S.tag===id?'':id;else S.cat=S.cat===id?'':id}
  else if(a==='tpls'){sheet('Templates','<div class="lst">'+TP.map(function(x,i){return'<button class="row" data-a="tpl" data-id="'+i+'"><span class="rt"><b>'+esc(x[0])+'</b><small>'+esc(x[1].slice(0,60).replace(/\s+/g,' '))+'</small></span></button>'}).join('')+'</div>');return}
- else if(a==='tpl'){shut();var tp=TP[+id],n2={id:uid(),title:tp[0],body:tp[1],t:Date.now(),pin:0,tags:[],cat:'',h:[]};f.files.unshift(n2);S.pid=n2.id;save()}
+ else if(a==='tpl'){shut();var tp=TP[+id],n2={id:uid(),title:tp[0],body:tp[1],t:Date.now(),pin:0,tags:[],cat:'',h:[]};var g2=f||tgt();g2.files.unshift(n2);S.tab='v';S.fid=g2.id;S.pid=n2.id;save()}
  else if(a==='ana'){sheet('Prompt analyzer',anaHtml(p.body));return}
  else if(a==='enh'){shut();hsnap(p,1);p.body=p.body.replace(/\s+$/,'')+MS(p.body);p.t=Date.now();save();toast('Sections added')}
  else if(a==='his'){sheet('Version history',hisHtml(p));return}
@@ -469,7 +489,7 @@ document.addEventListener('input',function(e){
  else if(i==='pg'){po(f,S.pid).tags=e.target.value.split(',').map(function(z){return z.trim().replace(/^#/,'')}).filter(Boolean);clearTimeout(save.h);save.h=setTimeout(save,300)}
  else if(i==='fn'){f.name=e.target.value;clearTimeout(save.h);save.h=setTimeout(save,300)}});
 $('#up').addEventListener('change',function(e){
- var f=fo(S.fid);if(!f)return;
+ var f=tgt();
  var fs=Array.prototype.slice.call(e.target.files),left=fs.length;
  fs.forEach(function(x){var r=new FileReader();r.onload=function(){f.files.unshift({id:uid(),title:x.name.replace(/\.(txt|md)$/i,''),body:String(r.result),t:Date.now(),pin:0});if(--left===0){save();render();toast('Uploaded')}};r.onerror=function(){if(--left===0){save();render()}};r.readAsText(x)});
  e.target.value=''});
